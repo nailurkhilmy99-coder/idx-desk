@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDX-Workstation // Modern Dark Equity & Smart-Money Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        desk: {
+                            bg: '#090B0E',
+                            surface: '#11141B',
+                            elevated: '#171B24',
+                            border: '#1F2532',
+                            hover: '#1A202C',
+                            text: '#E2E8F0',
+                            muted: '#7C8798',
+                            emerald: '#10B981',
+                            rose: '#F43F5E',
+                            amber: '#F59E0B',
+                            sky: '#38BDF8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090B0E;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090B0E; }
+        ::-webkit-scrollbar-thumb { background: #1F2532; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+        .main-tab {
+            border-bottom: 2px solid transparent;
+            color: #7C8798;
+            transition: all 0.15s ease;
+        }
+        .main-tab:hover {
+            color: #FFFFFF;
+            background-color: #171B24;
+        }
+        .main-tab.active {
+            color: #FFFFFF;
+            border-bottom-color: #10B981;
+            background-color: #11141B;
+        }
+        .main-tab.admin-active {
+            color: #F43F5E;
+            border-bottom-color: #F43F5E;
+            background-color: #1A0D12;
+        }
+
+        .sub-pill {
+            background-color: #090B0E;
+            border: 1px solid #1F2532;
+            color: #7C8798;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        .sub-pill:hover {
+            color: #E2E8F0;
+            border-color: #334155;
+        }
+        .sub-pill.active {
+            background-color: #171B24;
+            border-color: #10B981;
+            color: #10B981;
+        }
+
+        .desk-table th {
+            background-color: #171B24;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #1F2532;
+            white-space: nowrap;
+        }
+        .desk-table td {
+            border-bottom: 1px solid #161A23;
+            white-space: nowrap;
+        }
+        .desk-table tr:hover td {
+            background-color: #151922;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-xs">
+
+    <!-- TOP MARKET & SYSTEM BAR -->
+    <header class="bg-desk-surface border-b border-desk-border px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-2 pr-4 border-r border-desk-border shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-desk-emerald" id="sys-status-dot"></span>
+                <span class="font-extrabold tracking-tight text-white text-sm">IDX<span class="text-desk-emerald">Desk</span></span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-desk-elevated text-desk-muted">v4.5</span>
+            </div>
+
+            <div class="flex items-center gap-5 text-xs shrink-0">
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">IHSG</span> <span class="num font-bold text-white">7,342.15</span> <span class="num text-desk-emerald font-semibold">+0.68%</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">USD/IDR</span> <span class="num font-semibold text-white">15,840</span> <span class="num text-desk-rose">-0.22%</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Coal</span> <span class="num font-semibold text-white">138.4</span> <span class="num text-desk-emerald">+1.85%</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Nickel</span> <span class="num font-semibold text-white">16,120</span> <span class="num text-desk-rose">-0.74%</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Gold</span> <span class="num font-semibold text-white">2,684.5</span> <span class="num text-desk-emerald">+1.12%</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">CPO</span> <span class="num font-semibold text-white">4,890</span> <span class="num text-desk-emerald">+0.95%</span></div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 ml-auto">
+            <span id="wib-clock" class="num text-[11px] font-medium text-desk-muted px-2.5 py-1 rounded bg-desk-bg border border-desk-border hidden md:inline">00:00:00 WIB</span>
+            <button onclick="syncBackendData()" class="px-2.5 py-1 rounded bg-desk-elevated hover:bg-desk-hover border border-desk-border text-desk-text font-semibold text-[11px] cursor-pointer">
+                Sync DB
+            </button>
+            <span id="conn-badge" class="px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted text-[11px] font-medium">
+                Local Cache
+            </span>
+        </div>
+    </header>
+
+    <!-- PRIMARY NAVIGATION BAR WITH DROPDOWN SUBMENUS -->
+    <nav class="bg-desk-bg border-b border-desk-border px-2 flex items-center justify-between relative z-30">
+        <div class="flex items-center overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('tab-eod')" id="btn-tab-eod" class="main-tab active px-3.5 py-2.5 text-xs font-bold cursor-pointer shrink-0">
+                1. EOD Top Picks
+            </button>
+
+            <div class="relative group shrink-0">
+                <button onclick="switchTab('tab-emiten', 'sub-emiten-dir')" id="btn-tab-emiten" class="main-tab px-3.5 py-2.5 text-xs font-bold cursor-pointer flex items-center gap-1">
+                    2. Universe & Broker Flow <span class="text-[10px] opacity-70">▾</span>
+                </button>
+                <div class="hidden group-hover:block fixed sm:absolute left-0 top-auto w-64 bg-desk-surface border border-desk-border rounded-b-lg shadow-xl z-50 overflow-hidden">
+                    <button onclick="switchTab('tab-emiten', 'sub-emiten-dir')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover border-b border-desk-border flex justify-between items-center">
+                        <span>IDX Universe (940+ Emiten)</span>
+                        <span class="text-[10px] text-desk-muted">Directory</span>
+                    </button>
+                    <button onclick="switchTab('tab-emiten', 'sub-emiten-broker')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover flex justify-between items-center">
+                        <span>Smart-Money Broker Parser</span>
+                        <span class="text-[10px] text-desk-emerald font-semibold">3 Pillars</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative group shrink-0">
+                <button onclick="switchTab('tab-catalyst', 'sub-cat-news')" id="btn-tab-catalyst" class="main-tab px-3.5 py-2.5 text-xs font-bold cursor-pointer flex items-center gap-1">
+                    3. Macro & Catalyst <span class="text-[10px] opacity-70">▾</span>
+                </button>
+                <div class="hidden group-hover:block fixed sm:absolute left-0 top-auto w-64 bg-desk-surface border border-desk-border rounded-b-lg shadow-xl z-50 overflow-hidden">
+                    <button onclick="switchTab('tab-catalyst', 'sub-cat-news')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover border-b border-desk-border flex justify-between items-center">
+                        <span>Berita Lokal & Global</span>
+                        <span class="text-[10px] text-desk-sky font-semibold">ID/AS/EU/US</span>
+                    </button>
+                    <button onclick="switchTab('tab-catalyst', 'sub-cat-commodity')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover border-b border-desk-border flex justify-between items-center">
+                        <span>Matriks Korelasi Komoditas</span>
+                        <span class="text-[10px] text-desk-amber font-semibold">5 Aset</span>
+                    </button>
+                    <button onclick="switchTab('tab-catalyst', 'sub-cat-corp')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover flex justify-between items-center">
+                        <span>Radar Aksi Korporasi</span>
+                        <span class="text-[10px] text-desk-emerald font-semibold">Div/RUPS</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative group shrink-0">
+                <button onclick="switchTab('tab-risk', 'sub-risk-calc')" id="btn-tab-risk" class="main-tab px-3.5 py-2.5 text-xs font-bold cursor-pointer flex items-center gap-1">
+                    4. Risk & Exposure <span class="text-[10px] opacity-70">▾</span>
+                </button>
+                <div class="hidden group-hover:block fixed sm:absolute left-0 top-auto w-64 bg-desk-surface border border-desk-border rounded-b-lg shadow-xl z-50 overflow-hidden">
+                    <button onclick="switchTab('tab-risk', 'sub-risk-calc')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover border-b border-desk-border flex justify-between items-center">
+                        <span>Position Sizing & ARA/ARB</span>
+                        <span class="text-[10px] text-desk-muted">Fraksi BEI</span>
+                    </button>
+                    <button onclick="switchTab('tab-risk', 'sub-risk-port')" class="w-full text-left px-3.5 py-2 text-xs text-desk-text hover:bg-desk-hover flex justify-between items-center">
+                        <span>Sector Exposure Guard</span>
+                        <span class="text-[10px] text-desk-rose font-semibold">Max 30%</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="switchTab('tab-journal')" id="btn-tab-journal" class="main-tab px-3.5 py-2.5 text-xs font-bold cursor-pointer shrink-0">
+                5. Trading Journal
+            </button>
+
+            <button onclick="openAdminTab()" id="btn-tab-admin" class="main-tab px-3.5 py-2.5 text-xs font-bold text-desk-rose hover:bg-desk-rose/10 cursor-pointer shrink-0 flex items-center gap-1.5">
+                <span>Admin Console</span>
+                <span id="admin-lock-icon" class="text-[10px] px-1.5 py-0.2 rounded bg-desk-rose/15 border border-desk-rose/40 text-desk-rose">Locked</span>
+            </button>
+        </div>
+
+        <div class="hidden lg:flex items-center px-2">
+            <input type="text" id="global-ticker-search" onkeyup="filterCurrentTab()" placeholder="Cari kode emiten (tekan /)..." class="bg-desk-surface border border-desk-border focus:border-desk-emerald rounded-md outline-none px-3 py-1 text-xs text-white w-52">
+        </div>
+    </nav>
+
+    <!-- MAIN WORKSTATION CONTAINER -->
+    <main class="flex-1 p-3 md:p-4 max-w-[1600px] w-full mx-auto">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: EOD TOP PICKS                                                  -->
+        <!-- ===================================================================== -->
+        <section id="tab-eod" class="tab-content block space-y-3">
+            <div class="bg-desk-surface border border-desk-border rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-sm font-bold text-white">Rekomendasi Watchlist Besok Pagi (EOD Screener)</h1>
+                    <p class="text-[11px] text-desk-muted mt-0.5">Kalkulasi otomatis Pivot Point (P), Fibonacci Retracement, Entry, Support, Cut Loss, dan Smart-Money Broker Flow.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filter-strategy" onchange="renderEodTable()" class="bg-desk-bg border border-desk-border rounded-md text-desk-text text-xs px-2.5 py-1.5 outline-none">
+                        <option value="ALL">Semua Setup</option>
+                        <option value="SMART_MONEY">Smart-Money Accum</option>
+                        <option value="BREAKOUT">Breakout RVOL</option>
+                        <option value="PULLBACK">Fibonacci Pullback</option>
+                    </select>
+                    <select id="eod-batch-select" class="bg-desk-bg border border-desk-border rounded-md text-desk-amber font-medium text-xs px-2.5 py-1.5 outline-none">
+                        <option value="0">Batch 0: Priority (Tier 1 & 2)</option>
+                        <option value="1">Batch 1: Full IDX (1-120)</option>
+                        <option value="2">Batch 2: Full IDX (121-240)</option>
+                        <option value="3">Batch 3: Full IDX (241-360)</option>
+                        <option value="4">Batch 4: Full IDX (361-480)</option>
+                        <option value="5">Batch 5: Full IDX (481-600)</option>
+                        <option value="6">Batch 6: Full IDX (601-720)</option>
+                        <option value="7">Batch 7: Full IDX (721-840)</option>
+                        <option value="8">Batch 8: Full IDX (841-960)</option>
+                    </select>
+                    <button onclick="triggerManualEodScan()" class="px-3.5 py-1.5 rounded-md bg-desk-emerald hover:bg-emerald-500 text-black font-bold text-xs cursor-pointer">
+                        Jalankan Screener
+                    </button>
+                </div>
+            </div>
+
+            <!-- 08:45 WIB PRE-OPENING GAP VALIDATOR -->
+            <div class="bg-desk-surface border border-desk-border rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-desk-amber font-bold text-xs">Pre-Opening Gap Validator (08.45 WIB)</span>
+                    <select id="gap-ticker-select" onchange="validatePreOpeningGap()" class="bg-desk-bg border border-desk-border rounded-md px-2.5 py-1 text-white text-xs outline-none"></select>
+                    <span class="text-desk-muted text-xs">Harga IEP:</span>
+                    <input type="number" id="gap-iep-input" oninput="validatePreOpeningGap()" placeholder="0" class="num bg-desk-bg border border-desk-border focus:border-desk-amber rounded-md px-2.5 py-1 text-white w-28 text-xs outline-none">
+                </div>
+                <div id="gap-verdict-badge" class="px-3 py-1 rounded-md bg-desk-bg border border-desk-border text-desk-muted text-xs font-semibold">
+                    Menunggu input harga IEP pembukaan...
+                </div>
+            </div>
+
+            <!-- EOD WATCHLIST TABLE -->
+            <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse desk-table">
+                        <thead>
+                            <tr class="text-[11px] font-semibold text-desk-muted uppercase tracking-wider">
+                                <th class="p-2.5">Emiten / Setup</th>
+                                <th class="p-2.5">Broker Flow</th>
+                                <th class="p-2.5 text-right">Skor</th>
+                                <th class="p-2.5 text-right">Close (%Chg)</th>
+                                <th class="p-2.5 text-right text-desk-amber">Pivot (P)</th>
+                                <th class="p-2.5 text-right text-desk-sky">Fib Retrace</th>
+                                <th class="p-2.5 text-right text-desk-emerald">Area Entry</th>
+                                <th class="p-2.5 text-right">Support (S1/S2)</th>
+                                <th class="p-2.5 text-right text-desk-rose">Cut Loss</th>
+                                <th class="p-2.5 text-right text-desk-emerald">Target (TP1/TP2)</th>
+                                <th class="p-2.5 text-right">R:R</th>
+                                <th class="p-2.5 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eod-table-body" class="text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: UNIVERSE DIRECTORY & SMART-MONEY BROKER PARSER                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-emiten" class="tab-content hidden space-y-3">
+            <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="switchSubTab('tab-emiten', 'sub-emiten-dir')" id="btn-sub-emiten-dir" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        2.1 Direktori Emiten BEI (940+)
+                    </button>
+                    <button onclick="switchSubTab('tab-emiten', 'sub-emiten-broker')" id="btn-sub-emiten-broker" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        2.2 Smart-Money Broker Flow Analyzer
+                    </button>
+                </div>
+                <span class="text-[11px] text-desk-muted px-2">Pembaruan database master dilakukan melalui menu Admin Console</span>
+            </div>
+
+            <!-- 2.1 IDX UNIVERSE DIRECTORY -->
+            <div id="sub-emiten-dir" class="subtab-content block">
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="p-3 border-b border-desk-border flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-bold text-white text-sm">Daftar Emiten Terklasifikasi BEI</h2>
+                            <span class="num text-[11px] px-2 py-0.5 rounded bg-desk-elevated text-desk-emerald font-semibold" id="emiten-count-badge">0 Emiten</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="filter-sector" onchange="renderEmitenTable()" class="bg-desk-bg border border-desk-border rounded-md text-desk-text text-xs px-2.5 py-1 outline-none">
+                                <option value="ALL">Semua Sektor</option>
+                                <option value="FINANCIALS">Financials</option>
+                                <option value="ENERGY">Energy</option>
+                                <option value="BASIC_MAT">Basic Materials</option>
+                                <option value="INFRA">Infrastructure</option>
+                                <option value="CONSUMER">Consumer</option>
+                                <option value="INDUSTRIALS">Industrials</option>
+                                <option value="HEALTHCARE">Healthcare</option>
+                                <option value="PROPERTY">Property</option>
+                                <option value="TECH">Technology</option>
+                            </select>
+                            <select id="filter-cap" onchange="renderEmitenTable()" class="bg-desk-bg border border-desk-border rounded-md text-desk-text text-xs px-2.5 py-1 outline-none">
+                                <option value="ALL">Semua Kapitalisasi</option>
+                                <option value="BIG_CAP">Big Cap</option>
+                                <option value="MID_CAP">Mid Cap</option>
+                                <option value="SMALL_CAP">Small Cap</option>
+                            </select>
+                            <select id="filter-tier" onchange="renderEmitenTable()" class="bg-desk-bg border border-desk-border rounded-md text-desk-text text-xs px-2.5 py-1 outline-none">
+                                <option value="ALL">Semua Tier</option>
+                                <option value="TIER_1">Tier 1 (Core)</option>
+                                <option value="TIER_2">Tier 2 (Swing)</option>
+                                <option value="TIER_3">Tier 3 (Archive)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-2.5">Kode</th>
+                                    <th class="p-2.5">Nama Perusahaan</th>
+                                    <th class="p-2.5">Sektor / Sub-Sektor</th>
+                                    <th class="p-2.5">Kapitalisasi</th>
+                                    <th class="p-2.5">Status Papan</th>
+                                    <th class="p-2.5">Sinyal Broker</th>
+                                    <th class="p-2.5 text-center">Tier</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emiten-table-body" class="text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 SMART-MONEY BROKER FLOW ANALYZER -->
+            <div id="sub-emiten-broker" class="subtab-content hidden space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2">
+                        <div class="flex justify-between items-center border-b border-desk-border pb-1.5">
+                            <span class="font-bold text-desk-sky">1. Foreign / Asing</span>
+                            <span class="text-[10px] text-desk-muted">Penggerak Tren</span>
+                        </div>
+                        <div class="text-[11px] text-desk-muted">Pantau Utama (Tier-1):</div>
+                        <div class="num font-bold text-white text-sm" id="disp-foreign-utama">AK • BK • ZP • YU • YP</div>
+                        <div class="text-[11px] text-desk-muted pt-1.5 border-t border-desk-border">Tambahan Utama (Tier-2):</div>
+                        <div class="num text-desk-text text-xs" id="disp-foreign-tambahan">KZ • RX • DP • DR • AI</div>
+                    </div>
+
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2">
+                        <div class="flex justify-between items-center border-b border-desk-border pb-1.5">
+                            <span class="font-bold text-desk-emerald">2. Domestic Institusional</span>
+                            <span class="text-[10px] text-desk-muted">Penyerap Lokal</span>
+                        </div>
+                        <div class="text-[11px] text-desk-muted">Pantau Utama (Tier-1):</div>
+                        <div class="num font-bold text-white text-sm" id="disp-domestic-utama">CC • NI • OD • IF • LG</div>
+                        <div class="text-[11px] text-desk-muted pt-1.5 border-t border-desk-border">Tambahan Utama (Tier-2):</div>
+                        <div class="num text-desk-text text-xs" id="disp-domestic-tambahan">DH • DX • GR • SQ • BB • HP</div>
+                    </div>
+
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2">
+                        <div class="flex justify-between items-center border-b border-desk-border pb-1.5">
+                            <span class="font-bold text-desk-rose">3. Retail (Lawan Arah)</span>
+                            <span class="text-[10px] text-desk-muted">Penyedia Likuiditas</span>
+                        </div>
+                        <div class="text-[11px] text-desk-muted">Kode Broker Ritel Dominan:</div>
+                        <div class="num font-bold text-white text-xs" id="disp-retail">XL • XC • PD • YB • AZ • EP • AT • LS • RO</div>
+                        <div class="text-[11px] text-desk-rose pt-1.5 border-t border-desk-border">
+                            Waspadai distribusi jika Top Buyer didominasi ritel saat institusi Net Sell.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-3">
+                        <div class="border-b border-desk-border pb-1.5 font-bold text-white">
+                            Analisa Broker Summary Harian
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Kode Emiten</label>
+                                <input type="text" id="brk-ticker" maxlength="4" value="ADRO" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white uppercase outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-emerald mb-1">Top Net Buyers</label>
+                                <input type="text" id="brk-buyers" value="AK, BK, CC, ZP" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white uppercase outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-rose mb-1">Top Net Sellers</label>
+                                <input type="text" id="brk-sellers" value="XL, XC, PD" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-rose rounded-md px-2.5 py-1.5 text-white uppercase outline-none">
+                            </div>
+                        </div>
+                        <button onclick="analyzeAndApplyBrokerFlow()" class="w-full py-2 rounded-md bg-desk-emerald hover:bg-emerald-500 text-black font-bold text-xs cursor-pointer">
+                            Analisa & Suntikkan Skor ke EOD Screener
+                        </button>
+                    </div>
+
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-desk-border pb-1.5 mb-2">
+                                <span class="font-bold text-white">Hasil Interpretasi Arus Dana</span>
+                                <span id="brk-result-badge" class="num px-2 py-0.5 rounded bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald text-[11px] font-bold">STRONG_ACCUM (+20)</span>
+                            </div>
+                            <p id="brk-result-desc" class="text-xs text-desk-text leading-relaxed">
+                                Akumulasi serentak oleh Foreign Utama (AK, BK, ZP) dan Domestic Utama (CC), sementara Retail (XL, XC, PD) melakukan distribusi.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-desk-border flex justify-between text-[11px]">
+                            <span class="text-desk-muted">Status Sinkronisasi:</span>
+                            <span id="brk-saved-ticker" class="num text-desk-emerald font-semibold">Target: ADRO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: MACRO, NEWS & COMMODITY CATALYST                               -->
+        <!-- ===================================================================== -->
+        <section id="tab-catalyst" class="tab-content hidden space-y-3">
+            <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center gap-1.5">
+                <button onclick="switchSubTab('tab-catalyst', 'sub-cat-news')" id="btn-sub-cat-news" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                    3.1 Terminal Berita Lokal & Global
+                </button>
+                <button onclick="switchSubTab('tab-catalyst', 'sub-cat-commodity')" id="btn-sub-cat-commodity" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                    3.2 Matriks Korelasi Komoditas & Kurs
+                </button>
+                <button onclick="switchSubTab('tab-catalyst', 'sub-cat-corp')" id="btn-sub-cat-corp" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                    3.3 Radar Aksi Korporasi
+                </button>
+            </div>
+
+            <div id="sub-cat-news" class="subtab-content block">
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="p-3 border-b border-desk-border flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-bold text-white text-sm">Berita Pasar & Sentimen Makro (RSS Feed)</h2>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="filterNews('ALL', this)" class="news-reg-btn px-2.5 py-1 rounded bg-desk-emerald text-black font-bold text-[11px] cursor-pointer">Semua</button>
+                            <button onclick="filterNews('INDO', this)" class="news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer">Indonesia</button>
+                            <button onclick="filterNews('ASIA', this)" class="news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer">Asia</button>
+                            <button onclick="filterNews('EROPA', this)" class="news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer">Eropa</button>
+                            <button onclick="filterNews('US', this)" class="news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer">Amerika (US)</button>
+                        </div>
+                    </div>
+                    <div id="news-wire-list" class="divide-y divide-desk-border max-h-[520px] overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div id="sub-cat-commodity" class="subtab-content hidden">
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-3">Komoditas / Kurs</th>
+                                    <th class="p-3 text-right">Harga Terakhir</th>
+                                    <th class="p-3 text-right">Perubahan</th>
+                                    <th class="p-3">Sentimen</th>
+                                    <th class="p-3">Emiten BEI Terdampak</th>
+                                    <th class="p-3">Catatan Katalis</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs">
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Newcastle Coal</td>
+                                    <td class="p-3 text-right num text-white">$138.40 / MT</td>
+                                    <td class="p-3 text-right num text-desk-emerald font-bold">+1.85%</td>
+                                    <td class="p-3 text-desk-emerald font-semibold">Bullish Energy</td>
+                                    <td class="p-3 num text-desk-amber font-semibold">ADRO, AADI, ITMG, PTBA, UNTR</td>
+                                    <td class="p-3 text-desk-muted">Kenaikan harga batu bara menopang margin ekspor emiten tambang.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">LME Nickel 3M</td>
+                                    <td class="p-3 text-right num text-white">$16,120 / MT</td>
+                                    <td class="p-3 text-right num text-desk-rose font-bold">-0.74%</td>
+                                    <td class="p-3 text-desk-rose font-semibold">Bearish Nickel</td>
+                                    <td class="p-3 num text-desk-amber font-semibold">INCO, MBMA, NCKL, HRUM</td>
+                                    <td class="p-3 text-desk-muted">Kelebihan pasokan global menahan laju saham smelter nikel.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Spot Gold (XAU)</td>
+                                    <td class="p-3 text-right num text-white">$2,684.50 / oz</td>
+                                    <td class="p-3 text-right num text-desk-emerald font-bold">+1.12%</td>
+                                    <td class="p-3 text-desk-emerald font-semibold">Bullish Gold</td>
+                                    <td class="p-3 num text-desk-amber font-semibold">ANTM, MDKA, BRMS, PSAB</td>
+                                    <td class="p-3 text-desk-muted">Permintaan aset lindung nilai mengangkat harga jual rata-rata emas.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">CPO Malaysia</td>
+                                    <td class="p-3 text-right num text-white">MYR 4,890 / MT</td>
+                                    <td class="p-3 text-right num text-desk-emerald font-bold">+0.95%</td>
+                                    <td class="p-3 text-desk-emerald font-semibold">Bullish Agro</td>
+                                    <td class="p-3 num text-desk-amber font-semibold">TAPG, LSIP, AALI, DSNG</td>
+                                    <td class="p-3 text-desk-muted">Implementasi mandatori B40 domestik menjaga harga CPO tetap solid.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">USD / IDR Spot</td>
+                                    <td class="p-3 text-right num text-white">Rp 15,840</td>
+                                    <td class="p-3 text-right num text-desk-emerald font-bold">-0.22%</td>
+                                    <td class="p-3 text-desk-emerald font-semibold">Bullish Big Banks</td>
+                                    <td class="p-3 num text-desk-amber font-semibold">BBCA, BBRI, BMRI, BBNI, ICBP</td>
+                                    <td class="p-3 text-desk-muted">Penguatan Rupiah memicu kembalinya arus dana asing ke perbankan besar.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-cat-corp" class="subtab-content hidden">
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-3">Jadwal</th>
+                                    <th class="p-3">Emiten</th>
+                                    <th class="p-3">Jenis Aksi</th>
+                                    <th class="p-3">Keterangan Katalis</th>
+                                    <th class="p-3">Potensi Dampak</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs">
+                                <tr>
+                                    <td class="p-3 num text-desk-amber font-bold">Cum-Date: H+2</td>
+                                    <td class="p-3 num font-bold text-white">ADRO</td>
+                                    <td class="p-3 text-desk-emerald font-semibold">Dividen Interim</td>
+                                    <td class="p-3 text-desk-text">Pembagian dividen tunai interim; estimasi yield ~4.2%.</td>
+                                    <td class="p-3 text-desk-emerald">Akumulasi menjelang Cum-Date</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white">Minggu Ini</td>
+                                    <td class="p-3 num font-bold text-white">BBRI</td>
+                                    <td class="p-3 text-desk-sky font-semibold">RUPSLB</td>
+                                    <td class="p-3 text-desk-text">Rapat Umum Pemegang Saham Luar Biasa terkait aksi korporasi.</td>
+                                    <td class="p-3 text-desk-sky">Volatilitas intraday meningkat</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: RISK, SIZING & SECTOR EXPOSURE GUARD                           -->
+        <!-- ===================================================================== -->
+        <section id="tab-risk" class="tab-content hidden space-y-3">
+            <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center gap-1.5">
+                <button onclick="switchSubTab('tab-risk', 'sub-risk-calc')" id="btn-sub-risk-calc" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                    4.1 Position Sizing & Simulasi ARA/ARB
+                </button>
+                <button onclick="switchSubTab('tab-risk', 'sub-risk-port')" id="btn-sub-risk-port" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                    4.2 Sector Exposure Guard (Batas 30%)
+                </button>
+            </div>
+
+            <div id="sub-risk-calc" class="subtab-content block">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3">
+                        <div class="border-b border-desk-border pb-2 flex justify-between items-center">
+                            <h2 class="font-bold text-white text-sm">Kalkulator Position Sizing</h2>
+                            <span class="text-desk-amber text-[11px] font-semibold">1 Lot = 100 Lembar</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Total Modal / Ekuitas (Rp)</label>
+                                <input type="number" id="calc-equity" value="100000000" oninput="calculatePositionSizing(); renderPortfolioGuard();" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Risiko per Transaksi (%)</label>
+                                <input type="number" id="calc-risk-pct" value="1.0" step="0.1" oninput="calculatePositionSizing()" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Harga Entry (Rp)</label>
+                                <input type="number" id="calc-entry" value="3840" oninput="calculatePositionSizing()" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Harga Cut Loss / SL (Rp)</label>
+                                <input type="number" id="calc-sl" value="3680" oninput="calculatePositionSizing()" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block text-[11px] text-desk-muted mb-1">Target Profit / TP1 (Rp)</label>
+                                <input type="number" id="calc-tp" value="4160" oninput="calculatePositionSizing()" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                        </div>
+
+                        <div class="bg-desk-bg border border-desk-border rounded-lg p-3 space-y-2">
+                            <div class="flex justify-between items-center border-b border-desk-border pb-2">
+                                <span class="text-desk-muted font-medium">Maksimal Pembelian:</span>
+                                <span id="res-max-lot" class="num text-base font-extrabold text-desk-emerald">0 Lot</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="flex justify-between"><span class="text-desk-muted">Nilai Beli:</span><span id="res-buy-val" class="num text-white font-semibold">Rp 0</span></div>
+                                <div class="flex justify-between"><span class="text-desk-muted">Maks Risiko:</span><span id="res-risk-idr" class="num text-desk-rose font-semibold">Rp 0</span></div>
+                                <div class="flex justify-between"><span class="text-desk-muted">Jarak SL:</span><span id="res-sl-pct" class="num text-desk-rose">0.00%</span></div>
+                                <div class="flex justify-between"><span class="text-desk-muted">Potensi TP1:</span><span id="res-tp-idr" class="num text-desk-emerald">Rp 0</span></div>
+                                <div class="flex justify-between col-span-2 pt-1.5 border-t border-desk-border">
+                                    <span class="text-desk-muted">Risk / Reward Ratio:</span>
+                                    <span id="res-rr-ratio" class="num font-bold text-desk-amber">1 : 0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3">
+                        <div class="border-b border-desk-border pb-2">
+                            <h2 class="font-bold text-white text-sm">Simulator Fraksi Harga & Batas ARA / ARB BEI</h2>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Harga Penutupan Sebelumnya</label>
+                                <input type="number" id="ara-prev-close" value="3840" oninput="calculateAraArb()" class="num w-full bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Papan Pencatatan</label>
+                                <select id="ara-board-type" onchange="calculateAraArb()" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                    <option value="NORMAL">Papan Utama / Pengembangan</option>
+                                    <option value="FCA">Pemantauan Khusus (FCA)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-desk-bg border border-desk-border rounded-lg p-3 space-y-2">
+                            <div class="flex justify-between"><span class="text-desk-muted">Fraksi Harga (Tick):</span><span id="ara-tick-size" class="num text-white font-bold">Rp 10</span></div>
+                            <div class="flex justify-between"><span class="text-desk-muted">Persentase Batas:</span><span id="ara-pct-label" class="num text-desk-amber">+25% / -25%</span></div>
+                            <div class="flex justify-between pt-2 border-t border-desk-border"><span class="text-desk-emerald font-bold">Batas Atas (ARA):</span><span id="ara-upper-price" class="num text-desk-emerald font-extrabold">Rp 4,800</span></div>
+                            <div class="flex justify-between"><span class="text-desk-rose font-bold">Batas Bawah (ARB):</span><span id="ara-lower-price" class="num text-desk-rose font-extrabold">Rp 2,880</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-risk-port" class="subtab-content hidden space-y-3">
+                <div id="sector-warning-banner" class="bg-desk-rose/15 border border-desk-rose/50 rounded-lg p-3 flex items-center justify-between">
+                    <span class="font-bold text-desk-rose" id="sector-warning-text">Peringatan: Eksposur sektor melebihi batas 30%.</span>
+                    <span class="text-[11px] text-white font-semibold">Sector Guard Aktif</span>
+                </div>
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-3">Emiten</th>
+                                    <th class="p-3">Sektor</th>
+                                    <th class="p-3 text-right">Lot</th>
+                                    <th class="p-3 text-right">Avg Buy</th>
+                                    <th class="p-3 text-right">Harga Terakhir</th>
+                                    <th class="p-3 text-right">Stop Loss</th>
+                                    <th class="p-3 text-right">Nilai Posisi</th>
+                                    <th class="p-3 text-right">% Modal</th>
+                                    <th class="p-3 text-right">Floating PnL</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolio-table-body" class="text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: TRADING JOURNAL                                                -->
+        <!-- ===================================================================== -->
+        <section id="tab-journal" class="tab-content hidden space-y-3">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-3">
+                    <span class="text-[11px] text-desk-muted">Net Realized PnL</span>
+                    <div class="num text-base font-extrabold text-desk-emerald mt-1">+Rp 14,820,500</div>
+                </div>
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-3">
+                    <span class="text-[11px] text-desk-muted">Win Rate</span>
+                    <div class="num text-base font-extrabold text-white mt-1">64.2% (18W / 10L)</div>
+                </div>
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-3">
+                    <span class="text-[11px] text-desk-muted">Profit Factor</span>
+                    <div class="num text-base font-extrabold text-desk-amber mt-1">2.35x</div>
+                </div>
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-3">
+                    <span class="text-[11px] text-desk-muted">Setup Terbaik</span>
+                    <div class="text-sm font-bold text-desk-emerald mt-1">#SmartMoneyAccum</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2.5 h-fit">
+                    <div class="border-b border-desk-border pb-1.5 font-bold text-white">Catat Transaksi Baru</div>
+                    <form onsubmit="addJournalEntry(event)" class="space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Kode Emiten</label>
+                                <input type="text" id="j-ticker" maxlength="4" required placeholder="ADRO" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white uppercase outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Jumlah Lot</label>
+                                <input type="number" id="j-lot" min="1" required placeholder="20" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Harga Beli</label>
+                                <input type="number" id="j-buy" min="1" required placeholder="3680" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Harga Jual</label>
+                                <input type="number" id="j-sell" min="1" required placeholder="3840" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">Tag Strategi</label>
+                            <select id="j-tag" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                <option value="#SmartMoneyAccum">#SmartMoneyAccum</option>
+                                <option value="#AlgoTopPick">#AlgoTopPick</option>
+                                <option value="#BreakoutPivot">#BreakoutPivot</option>
+                                <option value="#FibRetracement">#FibRetracement</option>
+                                <option value="#FOMO_Mistake">#FOMO_Mistake</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-2 rounded-md bg-desk-emerald hover:bg-emerald-500 text-black font-bold text-xs cursor-pointer">
+                            Simpan ke Jurnal (Net Fee)
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-3 bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-2.5">Tanggal</th>
+                                    <th class="p-2.5">Emiten</th>
+                                    <th class="p-2.5 text-right">Lot</th>
+                                    <th class="p-2.5 text-right">Beli</th>
+                                    <th class="p-2.5 text-right">Jual</th>
+                                    <th class="p-2.5 text-right">Gross PnL</th>
+                                    <th class="p-2.5 text-right">Net PnL</th>
+                                    <th class="p-2.5 text-right">Return</th>
+                                    <th class="p-2.5">Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody id="journal-table-body" class="text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 6: PROTECTED ADMIN CONSOLE                                        -->
+        <!-- ===================================================================== -->
+        <section id="tab-admin" class="tab-content hidden space-y-3">
+            <div class="bg-desk-surface border border-desk-rose/50 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-desk-rose text-black font-bold text-[11px]">Admin Mode</span>
+                    <span class="text-white font-bold text-sm">Pusat Kendali Database Master & Konfigurasi Sistem</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="switchSubTab('tab-admin', 'sub-adm-emiten')" id="btn-sub-adm-emiten" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        6.1 Master Emiten (CRUD & 940+ Bulk)
+                    </button>
+                    <button onclick="switchSubTab('tab-admin', 'sub-adm-broker')" id="btn-sub-adm-broker" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        6.2 Whitelist 3 Pilar Broker
+                    </button>
+                    <button onclick="switchSubTab('tab-admin', 'sub-adm-algo')" id="btn-sub-adm-algo" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        6.3 Tuning Algoritma EOD
+                    </button>
+                    <button onclick="switchSubTab('tab-admin', 'sub-adm-vault')" id="btn-sub-adm-vault" class="sub-pill px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                        6.4 API & Security Vault
+                    </button>
+                    <button onclick="lockAdminSession()" class="px-3 py-1.5 rounded-md bg-desk-rose text-black font-bold text-xs cursor-pointer ml-1">
+                        Kunci Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6.1 ADMIN: MASTER EMITEN -->
+            <div id="sub-adm-emiten" class="subtab-content block space-y-3">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                    <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2.5">
+                        <div class="border-b border-desk-border pb-1.5 font-bold text-white">
+                            Tambah / Perbarui Emiten Satuan
+                        </div>
+                        <form id="form-emiten" onsubmit="saveEmitenToMaster(event)" class="space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Kode (4 Huruf)</label>
+                                    <input type="text" id="inp-ticker" maxlength="4" required placeholder="BBRI" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white uppercase outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Watchlist Tier</label>
+                                    <select id="inp-tier" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                        <option value="TIER_1">Tier 1 (Core)</option>
+                                        <option value="TIER_2">Tier 2 (Swing)</option>
+                                        <option value="TIER_3">Tier 3 (Archive)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-desk-muted mb-1">Nama Perusahaan Resmi</label>
+                                <input type="text" id="inp-name" required placeholder="Bank Rakyat Indonesia (Persero) Tbk." class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Sektor IDX-IC</label>
+                                    <select id="inp-sector" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                        <option value="FINANCIALS">Financials</option>
+                                        <option value="ENERGY">Energy</option>
+                                        <option value="BASIC_MAT">Basic Materials</option>
+                                        <option value="INFRA">Infrastructure</option>
+                                        <option value="CONSUMER">Consumer</option>
+                                        <option value="INDUSTRIALS">Industrials</option>
+                                        <option value="HEALTHCARE">Healthcare</option>
+                                        <option value="PROPERTY">Property</option>
+                                        <option value="TECH">Technology</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Sub-Sektor</label>
+                                    <input type="text" id="inp-subsector" placeholder="Banking / Coal" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Kapitalisasi</label>
+                                    <select id="inp-cap" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                        <option value="BIG_CAP">Big Cap (&gt;100T)</option>
+                                        <option value="MID_CAP">Mid Cap (10-100T)</option>
+                                        <option value="SMALL_CAP">Small Cap (&lt;10T)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-desk-muted mb-1">Status Papan</label>
+                                    <select id="inp-board" class="w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                                        <option value="NORMAL">Normal</option>
+                                        <option value="UMA">Warning: UMA</option>
+                                        <option value="FCA">Warning: FCA</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2 rounded-md bg-desk-emerald text-black font-bold text-xs cursor-pointer">
+                                Simpan ke Google Sheets
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2.5 flex flex-col justify-between">
+                        <div>
+                            <div class="border-b border-desk-border pb-1.5 flex justify-between items-center">
+                                <span class="font-bold text-white">Bulk CSV / Paste Importer (940+ Emiten BEI)</span>
+                                <span class="text-[11px] text-desk-muted">Format: KODE, NAMA PERUSAHAAN, SEKTOR</span>
+                            </div>
+                            <textarea id="bulk-emiten-textarea" rows="8" placeholder="Tempel daftar ratusan/940+ emiten dari CSV BEI di sini...&#10;Contoh:&#10;AALI, Astra Agro Lestari Tbk., CONSUMER&#10;ABMM, ABM Investama Tbk., ENERGY&#10;ACES, Aspirasi Hidup Indonesia Tbk., CONSUMER" class="num w-full mt-2 bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md p-2.5 text-white text-xs outline-none"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-desk-border">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-desk-muted">Default Tier:</span>
+                                <select id="bulk-default-tier" class="bg-desk-bg border border-desk-border rounded-md px-2.5 py-1 text-white text-xs outline-none">
+                                    <option value="TIER_3">Tier 3 (Full IDX Archive)</option>
+                                    <option value="TIER_2">Tier 2 (Swing Monitor)</option>
+                                </select>
+                            </div>
+                            <button onclick="processBulkEmitenImport()" class="px-4 py-2 rounded-md bg-desk-amber text-black font-bold text-xs cursor-pointer">
+                                Impor Massal ke Database
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse desk-table">
+                            <thead>
+                                <tr class="text-[11px] font-semibold text-desk-muted uppercase">
+                                    <th class="p-2.5">Kode</th>
+                                    <th class="p-2.5">Nama Perusahaan</th>
+                                    <th class="p-2.5">Sektor</th>
+                                    <th class="p-2.5">Kapitalisasi</th>
+                                    <th class="p-2.5">Papan</th>
+                                    <th class="p-2.5">Tier</th>
+                                    <th class="p-2.5 text-center">Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-emiten-table-body" class="text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.2 ADMIN: WHITELIST 3 PILAR BROKER -->
+            <div id="sub-adm-broker" class="subtab-content hidden">
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3">
+                    <div class="border-b border-desk-border pb-2 flex justify-between items-center">
+                        <h3 class="font-bold text-white text-sm">Pengaturan Whitelist Kode Broker Utama & Tambahan Utama</h3>
+                        <span class="text-[11px] text-desk-muted">Pisahkan kode dengan koma (cth: AK, BK, ZP, YU, YP)</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-desk-sky mb-1 font-semibold">Foreign Pantau Utama (Tier-1)</label>
+                            <input type="text" id="adm-brk-fu" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white uppercase outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-sky mb-1 font-semibold">Foreign Tambahan Utama (Tier-2)</label>
+                            <input type="text" id="adm-brk-ft" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white uppercase outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-emerald mb-1 font-semibold">Domestic Pantau Utama (Tier-1)</label>
+                            <input type="text" id="adm-brk-du" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white uppercase outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-emerald mb-1 font-semibold">Domestic Tambahan Utama (Tier-2)</label>
+                            <input type="text" id="adm-brk-dt" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white uppercase outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[11px] text-desk-rose mb-1 font-semibold">Retail Brokers (Detektor Distribusi / FOMO)</label>
+                            <input type="text" id="adm-brk-rt" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white uppercase outline-none">
+                        </div>
+                    </div>
+                    <button onclick="saveAdminBrokerPillars()" class="px-4 py-2 rounded-md bg-desk-emerald text-black font-bold text-xs cursor-pointer">
+                        Simpan Whitelist Broker
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6.3 ADMIN: ALGO SCREENER TUNING -->
+            <div id="sub-adm-algo" class="subtab-content hidden">
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3 max-w-2xl">
+                    <div class="border-b border-desk-border pb-2 font-bold text-white text-sm">
+                        Tuning Parameter & Bobot Algoritma EOD Screener
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">Minimal Skor EOD (0-100)</label>
+                            <input type="number" id="adm-min-score" value="75" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">Minimal Risk:Reward Ratio</label>
+                            <input type="number" id="adm-min-rr" value="1.3" step="0.1" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">Minimal RVOL Spike (x)</label>
+                            <input type="number" id="adm-min-rvol" value="1.5" step="0.1" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-emerald mb-1">Bonus Strong Accum</label>
+                            <input type="number" id="adm-bonus-strong" value="20" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-sky mb-1">Bonus Foreign Accum</label>
+                            <input type="number" id="adm-bonus-foreign" value="15" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-rose mb-1">Penalti Retail Distribution</label>
+                            <input type="number" id="adm-penalty-dist" value="-25" class="num w-full bg-desk-bg border border-desk-border rounded-md px-2.5 py-1.5 text-white outline-none">
+                        </div>
+                    </div>
+                    <button onclick="saveAdminAlgoParams()" class="px-4 py-2 rounded-md bg-desk-amber text-black font-bold text-xs cursor-pointer">
+                        Simpan Parameter Algoritma
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6.4 ADMIN: API & SECURITY VAULT -->
+            <div id="sub-adm-vault" class="subtab-content hidden">
+                <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3 max-w-2xl">
+                    <div class="border-b border-desk-border pb-2 font-bold text-white text-sm">
+                        Koneksi Google Apps Script & Security Vault (Zero-Secrets)
+                    </div>
+                    <p class="text-xs text-desk-muted">
+                        Kredensial disimpan hanya di <span class="text-desk-amber font-semibold">sessionStorage</span> memori peramban Anda dan tidak pernah tertulis di repositori GitHub.
+                    </p>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">URL Web App Google Apps Script (/exec)</label>
+                            <input type="password" id="sec-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">X-Terminal-Key (Token Keamanan)</label>
+                            <input type="password" id="sec-api-token" placeholder="IDX-XXXXXXXXXXXXXXXXXXXX" class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-desk-muted mb-1">Ubah PIN Konsol Admin (Default: 8888)</label>
+                            <input type="password" id="sec-admin-pin" placeholder="Masukkan PIN baru jika ingin mengganti..." class="num w-full bg-desk-bg border border-desk-border rounded-md px-3 py-1.5 text-white outline-none">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-desk-border">
+                        <button onclick="saveSecuritySession()" class="px-4 py-2 rounded-md bg-desk-emerald text-black font-bold text-xs cursor-pointer">
+                            Hubungkan & Simpan Sesi
+                        </button>
+                        <button onclick="clearSecuritySession()" class="px-3.5 py-2 rounded-md bg-desk-rose/15 border border-desk-rose/40 text-desk-rose font-semibold text-xs cursor-pointer">
+                            Hapus Sesi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADMIN AUTHENTICATION GATE MODAL -->
+    <div id="admin-auth-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-desk-surface border border-desk-border rounded-lg w-full max-w-sm p-5 space-y-3.5 shadow-2xl">
+            <div class="border-b border-desk-border pb-2 flex justify-between items-center">
+                <span class="font-bold text-white text-sm">Autentikasi Admin Console</span>
+                <button onclick="closeAdminAuthModal()" class="text-desk-muted hover:text-white text-xs cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-desk-muted">Masukkan PIN Admin (default: <span class="num text-white font-bold">8888</span>) atau X-Terminal-Key Anda untuk membuka panel pengelolaan database.</p>
+            <div>
+                <input type="password" id="admin-pin-input" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="Masukkan PIN Admin..." class="num w-full bg-desk-bg border border-desk-border focus:border-desk-rose rounded-md px-3 py-2 text-white outline-none">
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeAdminAuthModal()" class="px-3 py-1.5 rounded-md bg-desk-bg border border-desk-border text-desk-muted text-xs cursor-pointer">Batal</button>
+                <button onclick="verifyAdminPin()" class="px-4 py-1.5 rounded-md bg-desk-rose text-black font-bold text-xs cursor-pointer">Buka Konsol</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE CHART DRAWER -->
+    <div id="chart-drawer" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-desk-surface border-l border-desk-border hidden flex-col z-50 shadow-2xl">
+        <div class="p-3 bg-desk-elevated border-b border-desk-border flex items-center justify-between">
+            <div>
+                <span class="font-bold text-white text-sm" id="drawer-title">IDX:ADRO // Trading Plan</span>
+                <div class="num text-[11px] text-desk-amber mt-0.5" id="drawer-levels">Pivot: 3790 | Entry: 3790-3840 | SL: 3680 | TP1: 3960</div>
+            </div>
+            <button onclick="closeChartDrawer()" class="px-3 py-1.5 rounded-md bg-desk-bg border border-desk-border text-desk-rose hover:bg-desk-rose hover:text-black font-bold text-xs cursor-pointer">Tutup</button>
+        </div>
+        <div class="flex-1 bg-desk-bg p-2 flex flex-col">
+            <div id="tv-chart-container" class="w-full flex-1 rounded border border-desk-border overflow-hidden flex items-center justify-center text-desk-muted text-xs"></div>
+        </div>
+    </div>
+
+    <!-- STATUS TOAST -->
+    <div id="toast-box" class="fixed bottom-4 right-4 bg-desk-elevated border border-desk-emerald/60 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl hidden z-50">
+        <span id="toast-msg">Sistem siap</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. STATE & INITIAL DATA
+        // =========================================================================
+        let BROKER_PILLARS = {
+            FOREIGN_UTAMA: ['AK', 'BK', 'ZP', 'YU', 'YP'],
+            FOREIGN_TAMBAHAN: ['KZ', 'RX', 'DP', 'DR', 'AI', 'BQ', 'FS', 'XA', 'KK', 'TP', 'GW', 'HD', 'AG', 'AH', 'GI', 'DU', 'KI', 'CP', 'QA'],
+            DOMESTIC_UTAMA: ['CC', 'NI', 'OD', 'IF', 'LG'],
+            DOMESTIC_TAMBAHAN: ['DH', 'DX', 'GR', 'SQ', 'BB', 'HP'],
+            RETAIL: ['XL', 'XC', 'PD', 'YB', 'AZ', 'EP', 'AT', 'LS', 'RO']
+        };
+
+        let adminAlgoParams = {
+            minScore: 75, minRr: 1.3, minRvol: 1.5, bonusStrong: 20, bonusForeign: 15, penaltyDist: -25
+        };
+
+        let masterEmitenData = [
+            { ticker: 'BBCA', name: 'Bank Central Asia Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'BBRI', name: 'Bank Rakyat Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'BMRI', name: 'Bank Mandiri (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'BBNI', name: 'Bank Negara Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
+            { ticker: 'ADRO', name: 'Alamtri Resources Indonesia Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'AADI', name: 'Adaro Andalan Indonesia Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'ITMG', name: 'Indo Tambangraya Megah Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'PTBA', name: 'Bukit Asam Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
+            { ticker: 'UNTR', name: 'United Tractors Tbk.', sector: 'ENERGY', subSector: 'Heavy Equip', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'AMMN', name: 'Amman Mineral Internasional Tbk.', sector: 'BASIC_MAT', subSector: 'Copper & Gold', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'ANTM', name: 'Aneka Tambang Tbk.', sector: 'BASIC_MAT', subSector: 'Gold & Nickel', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'MDKA', name: 'Merdeka Copper Gold Tbk.', sector: 'BASIC_MAT', subSector: 'Copper & Gold', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'INCO', name: 'Vale Indonesia Tbk.', sector: 'BASIC_MAT', subSector: 'Nickel', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'DISTRIBUTION' },
+            { ticker: 'TLKM', name: 'Telkom Indonesia (Persero) Tbk.', sector: 'INFRA', subSector: 'Telecom', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
+            { ticker: 'ICBP', name: 'Indofood CBP Sukses Makmur Tbk.', sector: 'CONSUMER', subSector: 'Food & Bev', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'AMRT', name: 'Sumber Alfaria Trijaya Tbk.', sector: 'CONSUMER', subSector: 'Retail', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'ASII', name: 'Astra International Tbk.', sector: 'INDUSTRIALS', subSector: 'Conglomerate', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'PANI', name: 'Pantai Indah Kapuk Dua Tbk.', sector: 'PROPERTY', subSector: 'Property', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' }
+        ];
+
+        let eodWatchlistData = [
+            {
+                ticker: 'ADRO', name: 'Alamtri Resources Indonesia Tbk.', sector: 'ENERGY', score: 95, strategy: 'SMART_MONEY', brokerStatus: 'STRONG_ACCUM',
+                close: 3840, chgPct: 3.78, pivot: 3790, fibZone: '3720 - 3760',
+                entryZone: '3790 - 3840', s1: 3710, s2: 3640, cutLoss: 3680,
+                tp1: 3960, tp2: 4080, rr: '1 : 2.1'
+            },
+            {
+                ticker: 'ANTM', name: 'Aneka Tambang Tbk.', sector: 'BASIC_MAT', score: 91, strategy: 'SMART_MONEY', brokerStatus: 'STRONG_ACCUM',
+                close: 1620, chgPct: 2.85, pivot: 1605, fibZone: '1575 - 1595',
+                entryZone: '1595 - 1620', s1: 1570, s2: 1540, cutLoss: 1555,
+                tp1: 1680, tp2: 1735, rr: '1 : 1.9'
+            },
+            {
+                ticker: 'BBCA', name: 'Bank Central Asia Tbk.', sector: 'FINANCIALS', score: 88, strategy: 'PULLBACK', brokerStatus: 'FOREIGN_ACCUM',
+                close: 10350, chgPct: 1.22, pivot: 10300, fibZone: '10200 - 10275',
+                entryZone: '10250 - 10325', s1: 10175, s2: 10050, cutLoss: 10125,
+                tp1: 10550, tp2: 10725, rr: '1 : 1.8'
+            }
+        ];
+
+        let newsFeedData = [
+            { time: '16:45 WIB', region: 'INDO', title: 'ADRO Umumkan Jadwal Pembagian Dividen Tunai Interim Tahun Buku Berjalan', source: 'Keterbukaan Informasi IDX' },
+            { time: '16:15 WIB', region: 'US', title: 'Yield US Treasury 10-Tahun Melandai, Indeks Wall Street Dibuka Menguat', source: 'Reuters US' },
+            { time: '15:40 WIB', region: 'EROPA', title: 'Bursa Eropa Bergerak Variatif Menanti Rilis Data Inflasi Zona Euro & ECB', source: 'Financial Times' },
+            { time: '14:50 WIB', region: 'ASIA', title: 'Bursa Saham Asia Ditutup Hijau Dipimpin Indeks Nikkei 225 (+1.15%)', source: 'Nikkei Asia' },
+            { time: '13:20 WIB', region: 'INDO', title: 'Investor Asing Catatkan Net Buy Rp 640 Miliar pada Saham Big Banks BEI', source: 'Kontan Investasi' }
+        ];
+
+        let activePortfolioData = [
+            { ticker: 'ADRO', sector: 'ENERGY', lot: 55, avgBuy: 3680, lastPrice: 3840, sl: 3580 },
+            { ticker: 'PTBA', sector: 'ENERGY', lot: 50, avgBuy: 2920, lastPrice: 2980, sl: 2820 },
+            { ticker: 'BBCA', sector: 'FINANCIALS', lot: 20, avgBuy: 10150, lastPrice: 10350, sl: 9950 }
+        ];
+
+        let journalData = [
+            { date: '2026-12-07', ticker: 'ADRO', lot: 25, buy: 3680, sell: 3840, tag: '#SmartMoneyAccum' },
+            { date: '2026-12-06', ticker: 'BBCA', lot: 10, buy: 10150, sell: 10350, tag: '#FibRetracement' },
+            { date: '2026-12-05', ticker: 'INCO', lot: 20, buy: 3920, sell: 3810, tag: '#FOMO_Mistake' }
+        ];
+
+        // =========================================================================
+        // 2. ADMIN CONSOLE AUTHENTICATION & CONTROLS
+        // =========================================================================
+        function isAdminUnlocked() {
+            return sessionStorage.getItem('IDX_ADMIN_UNLOCKED') === 'TRUE';
+        }
+
+        function openAdminTab() {
+            if (isAdminUnlocked()) {
+                activateAdminUI();
+            } else {
+                document.getElementById('admin-auth-modal').classList.remove('hidden');
+                document.getElementById('admin-auth-modal').classList.add('flex');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-input').focus();
+            }
+        }
+
+        function closeAdminAuthModal() {
+            document.getElementById('admin-auth-modal').classList.add('hidden');
+            document.getElementById('admin-auth-modal').classList.remove('flex');
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            const savedPin = sessionStorage.getItem('IDX_ADMIN_PIN') || '8888';
+            const savedToken = sessionStorage.getItem('IDX_TERM_TOKEN');
+
+            if (entered === savedPin || (savedToken && entered === savedToken)) {
+                sessionStorage.setItem('IDX_ADMIN_UNLOCKED', 'TRUE');
+                closeAdminAuthModal();
+                activateAdminUI();
+                showToast('Konsol Admin berhasil dibuka.');
+            } else {
+                showToast('Akses ditolak: PIN Admin tidak sesuai.');
+            }
+        }
+
+        function lockAdminSession() {
+            sessionStorage.removeItem('IDX_ADMIN_UNLOCKED');
+            const badge = document.getElementById('admin-lock-icon');
+            badge.textContent = 'Locked';
+            badge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-desk-rose/15 border border-desk-rose/40 text-desk-rose';
+            switchTab('tab-eod');
+            showToast('Konsol Admin dikunci.');
+        }
+
+        function activateAdminUI() {
+            const badge = document.getElementById('admin-lock-icon');
+            badge.textContent = 'Unlocked';
+            badge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald';
+            populateAdminFields();
+            switchTab('tab-admin', 'sub-adm-emiten');
+        }
+
+        function populateAdminFields() {
+            document.getElementById('adm-brk-fu').value = BROKER_PILLARS.FOREIGN_UTAMA.join(', ');
+            document.getElementById('adm-brk-ft').value = BROKER_PILLARS.FOREIGN_TAMBAHAN.join(', ');
+            document.getElementById('adm-brk-du').value = BROKER_PILLARS.DOMESTIC_UTAMA.join(', ');
+            document.getElementById('adm-brk-dt').value = BROKER_PILLARS.DOMESTIC_TAMBAHAN.join(', ');
+            document.getElementById('adm-brk-rt').value = BROKER_PILLARS.RETAIL.join(', ');
+
+            document.getElementById('adm-min-score').value = adminAlgoParams.minScore;
+            document.getElementById('adm-min-rr').value = adminAlgoParams.minRr;
+            document.getElementById('adm-min-rvol').value = adminAlgoParams.minRvol;
+            document.getElementById('adm-bonus-strong').value = adminAlgoParams.bonusStrong;
+            document.getElementById('adm-bonus-foreign').value = adminAlgoParams.bonusForeign;
+            document.getElementById('adm-penalty-dist').value = adminAlgoParams.penaltyDist;
+
+            document.getElementById('sec-gas-url').value = sessionStorage.getItem('IDX_GAS_URL') || '';
+            document.getElementById('sec-api-token').value = sessionStorage.getItem('IDX_TERM_TOKEN') || '';
+            renderAdminEmitenTable();
+        }
+
+        function saveAdminBrokerPillars() {
+            const parseCodes = (id) => document.getElementById(id).value.toUpperCase().split(/[\s,]+/).filter(Boolean);
+            BROKER_PILLARS.FOREIGN_UTAMA = parseCodes('adm-brk-fu');
+            BROKER_PILLARS.FOREIGN_TAMBAHAN = parseCodes('adm-brk-ft');
+            BROKER_PILLARS.DOMESTIC_UTAMA = parseCodes('adm-brk-du');
+            BROKER_PILLARS.DOMESTIC_TAMBAHAN = parseCodes('adm-brk-dt');
+            BROKER_PILLARS.RETAIL = parseCodes('adm-brk-rt');
+
+            syncBrokerPillarDisplays();
+            callSecureBackend('SAVE_ADMIN_CONFIG', { brokerPillars: BROKER_PILLARS });
+            showToast('Whitelist kode broker berhasil diperbarui.');
+        }
+
+        function saveAdminAlgoParams() {
+            adminAlgoParams = {
+                minScore: parseFloat(document.getElementById('adm-min-score').value) || 75,
+                minRr: parseFloat(document.getElementById('adm-min-rr').value) || 1.3,
+                minRvol: parseFloat(document.getElementById('adm-min-rvol').value) || 1.5,
+                bonusStrong: parseFloat(document.getElementById('adm-bonus-strong').value) || 20,
+                bonusForeign: parseFloat(document.getElementById('adm-bonus-foreign').value) || 15,
+                penaltyDist: parseFloat(document.getElementById('adm-penalty-dist').value) || -25
+            };
+            callSecureBackend('SAVE_ADMIN_CONFIG', { adminParams: adminAlgoParams });
+            showToast('Parameter algoritma EOD berhasil disimpan.');
+        }
+
+        function syncBrokerPillarDisplays() {
+            document.getElementById('disp-foreign-utama').textContent = BROKER_PILLARS.FOREIGN_UTAMA.join(' • ');
+            document.getElementById('disp-foreign-tambahan').textContent = BROKER_PILLARS.FOREIGN_TAMBAHAN.slice(0, 8).join(' • ');
+            document.getElementById('disp-domestic-utama').textContent = BROKER_PILLARS.DOMESTIC_UTAMA.join(' • ');
+            document.getElementById('disp-domestic-tambahan').textContent = BROKER_PILLARS.DOMESTIC_TAMBAHAN.join(' • ');
+            document.getElementById('disp-retail').textContent = BROKER_PILLARS.RETAIL.join(' • ');
+        }
+
+        // =========================================================================
+        // 3. MASTER EMITEN CRUD & BULK 940+
+        // =========================================================================
+        function saveEmitenToMaster(e) {
+            e.preventDefault();
+            const ticker = document.getElementById('inp-ticker').value.trim().toUpperCase();
+            if (!/^[A-Z]{4}$/.test(ticker)) {
+                showToast('Kode emiten wajib 4 huruf kapital.');
+                return;
+            }
+            const newRecord = {
+                ticker: ticker,
+                name: document.getElementById('inp-name').value.trim(),
+                sector: document.getElementById('inp-sector').value,
+                subSector: document.getElementById('inp-subsector').value.trim() || 'General',
+                cap: document.getElementById('inp-cap').value,
+                board: document.getElementById('inp-board').value,
+                tier: document.getElementById('inp-tier').value,
+                brokerSignal: 'NEUTRAL'
+            };
+
+            const existingIdx = masterEmitenData.findIndex(x => x.ticker === ticker);
+            if (existingIdx > -1) masterEmitenData[existingIdx] = { ...masterEmitenData[existingIdx], ...newRecord };
+            else masterEmitenData.unshift(newRecord);
+
+            renderEmitenTable();
+            renderAdminEmitenTable();
+            document.getElementById('form-emiten').reset();
+            showToast(`Emiten ${ticker} berhasil disimpan.`);
+            callSecureBackend('UPSERT_EMITEN', newRecord);
+        }
+
+        async function processBulkEmitenImport() {
+            const rawText = document.getElementById('bulk-emiten-textarea').value.trim();
+            const defaultTier = document.getElementById('bulk-default-tier').value;
+            if (!rawText) { showToast('Kolom daftar emiten masih kosong.'); return; }
+
+            const lines = rawText.split(/\r?\n/).filter(Boolean);
+            const parsedRecords = [];
+
+            lines.forEach(line => {
+                const parts = line.split(/[,;\t]+/).map(s => s.trim());
+                const ticker = (parts[0] || '').toUpperCase().replace(/[^A-Z]/g, '');
+                if (ticker.length === 4) {
+                    parsedRecords.push({
+                        ticker: ticker,
+                        name: parts[1] || `${ticker} Tbk.`,
+                        sector: (parts[2] || 'OTHER').toUpperCase(),
+                        subSector: parts[3] || 'General',
+                        cap: 'SMALL_CAP',
+                        board: 'NORMAL',
+                        tier: defaultTier,
+                        brokerSignal: 'NEUTRAL'
+                    });
+                }
+            });
+
+            if (parsedRecords.length === 0) { showToast('Tidak ada kode emiten 4 huruf yang valid.'); return; }
+
+            parsedRecords.forEach(rec => {
+                if (!masterEmitenData.some(x => x.ticker === rec.ticker)) masterEmitenData.push(rec);
+            });
+
+            renderEmitenTable();
+            renderAdminEmitenTable();
+            document.getElementById('bulk-emiten-textarea').value = '';
+            showToast(`Mengimpor ${parsedRecords.length} emiten ke database...`);
+            await callSecureBackend('BULK_IMPORT_EMITEN', { records: parsedRecords });
+            showToast(`Berhasil mengimpor ${parsedRecords.length} emiten.`);
+        }
+
+        function deleteEmiten(ticker) {
+            masterEmitenData = masterEmitenData.filter(x => x.ticker !== ticker);
+            renderEmitenTable();
+            renderAdminEmitenTable();
+            showToast(`Emiten ${ticker} dihapus dari master.`);
+            callSecureBackend('DELETE_EMITEN', { ticker });
+        }
+
+        // =========================================================================
+        // 4. BROKER SUMMARY ANALYZER
+        // =========================================================================
+        function analyzeAndApplyBrokerFlow() {
+            const ticker = document.getElementById('brk-ticker').value.trim().toUpperCase();
+            const buyersRaw = document.getElementById('brk-buyers').value.toUpperCase().split(/[\s,]+/).filter(Boolean);
+            const sellersRaw = document.getElementById('brk-sellers').value.toUpperCase().split(/[\s,]+/).filter(Boolean);
+
+            if (!/^[A-Z]{4}$/.test(ticker)) { showToast('Kode emiten harus 4 huruf.'); return; }
+
+            let foreignBuy = 0, domesticBuy = 0, retailBuy = 0, retailSell = 0;
+            buyersRaw.forEach(c => {
+                if (BROKER_PILLARS.FOREIGN_UTAMA.includes(c)) foreignBuy += 2;
+                else if (BROKER_PILLARS.FOREIGN_TAMBAHAN.includes(c)) foreignBuy += 1;
+                if (BROKER_PILLARS.DOMESTIC_UTAMA.includes(c)) domesticBuy += 2;
+                else if (BROKER_PILLARS.DOMESTIC_TAMBAHAN.includes(c)) domesticBuy += 1;
+                if (BROKER_PILLARS.RETAIL.includes(c)) retailBuy += 2;
+            });
+            sellersRaw.forEach(c => {
+                if (BROKER_PILLARS.RETAIL.includes(c)) retailSell += 1;
+            });
+
+            let signal = 'NEUTRAL', badgeText = 'NEUTRAL (0)', badgeClass = 'bg-desk-bg border-desk-border text-desk-muted', desc = `Arus transaksi broker pada ${ticker} cenderung berimbang.`;
+            if (foreignBuy >= 2 && domesticBuy >= 2 && retailSell >= 1) {
+                signal = 'STRONG_ACCUM';
+                badgeText = `STRONG_ACCUM (+${adminAlgoParams.bonusStrong})`;
+                badgeClass = 'bg-desk-emerald/15 border-desk-emerald/40 text-desk-emerald';
+                desc = `Akumulasi serentak oleh Foreign Utama & Domestic Utama pada ${ticker}, sementara Retail melakukan distribusi.`;
+            } else if (foreignBuy >= 2 && retailBuy === 0) {
+                signal = 'FOREIGN_ACCUM';
+                badgeText = `FOREIGN_ACCUM (+${adminAlgoParams.bonusForeign})`;
+                badgeClass = 'bg-desk-sky/15 border-desk-sky/40 text-desk-sky';
+                desc = `Penyerapan barang oleh broker Foreign Utama/Tambahan pada ${ticker}.`;
+            } else if (domesticBuy >= 2 && foreignBuy === 0) {
+                signal = 'LOCAL_ABSORB';
+                badgeText = 'LOCAL_ABSORB (+10)';
+                badgeClass = 'bg-desk-emerald/10 border-desk-emerald/30 text-desk-emerald';
+                desc = `Institusi Domestik Utama menampung penawaran pada ${ticker}.`;
+            } else if (retailBuy >= 2 && foreignBuy === 0 && domesticBuy === 0) {
+                signal = 'DISTRIBUTION';
+                badgeText = `DISTRIBUTION (${adminAlgoParams.penaltyDist})`;
+                badgeClass = 'bg-desk-rose/15 border-desk-rose/40 text-desk-rose';
+                desc = `Peringatan Distribusi pada ${ticker}: Top Buyer didominasi Retail (${buyersRaw.join(', ')}). Hindari FOMO!`;
+            }
+
+            const badgeEl = document.getElementById('brk-result-badge');
+            badgeEl.className = `num px-2 py-0.5 rounded border text-[11px] font-bold ${badgeClass}`;
+            badgeEl.textContent = badgeText;
+            document.getElementById('brk-result-desc').textContent = desc;
+            document.getElementById('brk-saved-ticker').textContent = `Tersinkron: ${ticker} [${signal}]`;
+
+            const idx = masterEmitenData.findIndex(x => x.ticker === ticker);
+            if (idx > -1) { masterEmitenData[idx].brokerSignal = signal; renderEmitenTable(); }
+            callSecureBackend('UPDATE_BROKER_SIGNAL', { ticker, signal });
+            showToast(`Sinyal broker ${ticker} (${signal}) berhasil diterapkan.`);
+        }
+
+        // =========================================================================
+        // 5. NAVIGATION & RENDER TABLES
+        // =========================================================================
+        function switchTab(tabId, defaultSubId = null) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.main-tab').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('admin-active');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (tabId === 'tab-admin') activeBtn.classList.add('admin-active');
+            else activeBtn.classList.add('active');
+
+            if (defaultSubId) switchSubTab(tabId, defaultSubId);
+        }
+
+        function switchSubTab(parentTabId, subTabId) {
+            const parent = document.getElementById(parentTabId);
+            parent.querySelectorAll('.subtab-content').forEach(el => el.classList.add('hidden'));
+            parent.querySelectorAll('.sub-pill').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(subTabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + subTabId);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        function renderBrokerBadge(status) {
+            if (status === 'STRONG_ACCUM') return `<span class="px-2 py-0.5 rounded bg-desk-emerald/15 text-desk-emerald text-[10px] font-bold">Strong Accum</span>`;
+            if (status === 'FOREIGN_ACCUM') return `<span class="px-2 py-0.5 rounded bg-desk-sky/15 text-desk-sky text-[10px] font-bold">Foreign Accum</span>`;
+            if (status === 'LOCAL_ABSORB') return `<span class="px-2 py-0.5 rounded bg-desk-emerald/10 text-desk-emerald text-[10px] font-semibold">Local Absorb</span>`;
+            if (status === 'DISTRIBUTION') return `<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">Distribution</span>`;
+            return `<span class="text-desk-muted text-[10px]">Neutral</span>`;
+        }
+
+        function renderEodTable() {
+            const tbody = document.getElementById('eod-table-body');
+            const stratFilter = document.getElementById('filter-strategy').value;
+            const search = document.getElementById('global-ticker-search').value.toUpperCase();
+            tbody.innerHTML = '';
+
+            const filtered = eodWatchlistData.filter(item => {
+                const matchStrat = stratFilter === 'ALL' || item.strategy === stratFilter;
+                const matchSearch = !search || item.ticker.includes(search) || (item.name && item.name.toUpperCase().includes(search));
+                return matchStrat && matchSearch;
+            });
+
+            filtered.forEach(row => {
+                const tr = document.createElement('tr');
+                const chgClass = row.chgPct >= 0 ? 'text-desk-emerald' : 'text-desk-rose';
+                const chgSign = row.chgPct >= 0 ? '+' : '';
+
+                tr.innerHTML = `
+                    <td class="p-2.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="num font-bold text-white cursor-pointer hover:text-desk-emerald underline" onclick='openChartDrawer(${JSON.stringify(row)})'>${escapeHTML(row.ticker)}</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-desk-elevated text-desk-muted font-medium">${escapeHTML(row.strategy)}</span>
+                        </div>
+                        <div class="text-[11px] text-desk-muted truncate max-w-[160px] mt-0.5">${escapeHTML(row.name || row.sector)}</div>
+                    </td>
+                    <td class="p-2.5">${renderBrokerBadge(row.brokerStatus)}</td>
+                    <td class="p-2.5 text-right num font-bold text-desk-emerald">${row.score}</td>
+                    <td class="p-2.5 text-right num">
+                        <span class="text-white font-semibold">${row.close.toLocaleString('id-ID')}</span>
+                        <span class="text-[11px] ${chgClass} ml-1">${chgSign}${row.chgPct.toFixed(2)}%</span>
+                    </td>
+                    <td class="p-2.5 text-right num font-semibold text-desk-amber">${row.pivot.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num text-desk-sky">${escapeHTML(row.fibZone)}</td>
+                    <td class="p-2.5 text-right num font-bold text-desk-emerald bg-desk-emerald/5">${escapeHTML(row.entryZone)}</td>
+                    <td class="p-2.5 text-right num text-desk-muted">${row.s1.toLocaleString('id-ID')} / ${row.s2.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num font-bold text-desk-rose bg-desk-rose/5">${row.cutLoss.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num text-desk-emerald">${row.tp1.toLocaleString('id-ID')} / ${row.tp2.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num font-semibold text-white">${escapeHTML(row.rr)}</td>
+                    <td class="p-2.5 text-center space-x-1">
+                        <button onclick='openChartDrawer(${JSON.stringify(row)})' class="px-2 py-1 rounded bg-desk-elevated hover:bg-desk-hover border border-desk-border text-white text-[10px] font-semibold cursor-pointer">Chart</button>
+                        <button onclick="sendToRiskCalc(${row.close}, ${row.cutLoss}, ${row.tp1})" class="px-2 py-1 rounded bg-desk-emerald text-black font-bold text-[10px] cursor-pointer">Size</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            populateGapSelector();
+        }
+
+        function renderEmitenTable() {
+            const tbody = document.getElementById('emiten-table-body');
+            const secFilter = document.getElementById('filter-sector').value;
+            const capFilter = document.getElementById('filter-cap').value;
+            const tierFilter = document.getElementById('filter-tier').value;
+            const search = document.getElementById('global-ticker-search').value.toUpperCase();
+            tbody.innerHTML = '';
+
+            const filtered = masterEmitenData.filter(item => {
+                const matchSec = secFilter === 'ALL' || item.sector === secFilter;
+                const matchCap = capFilter === 'ALL' || item.cap === capFilter;
+                const matchTier = tierFilter === 'ALL' || item.tier === tierFilter;
+                const matchSearch = !search || item.ticker.includes(search) || item.name.toUpperCase().includes(search);
+                return matchSec && matchCap && matchTier && matchSearch;
+            });
+
+            document.getElementById('emiten-count-badge').textContent = `${filtered.length} / ${masterEmitenData.length} Emiten`;
+
+            filtered.slice(0, 300).forEach(row => {
+                const tr = document.createElement('tr');
+                const boardBadge = row.board === 'NORMAL'
+                    ? `<span class="text-desk-muted text-[11px]">Normal</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">${escapeHTML(row.board)}</span>`;
+
+                tr.innerHTML = `
+                    <td class="p-2.5 num font-bold text-white">${escapeHTML(row.ticker)}</td>
+                    <td class="p-2.5 text-desk-text max-w-[260px] truncate">${escapeHTML(row.name)}</td>
+                    <td class="p-2.5 text-[11px]"><span class="text-white font-medium">${escapeHTML(row.sector)}</span> <span class="text-desk-muted">• ${escapeHTML(row.subSector || '')}</span></td>
+                    <td class="p-2.5 text-[11px] text-desk-sky">${escapeHTML(row.cap)}</td>
+                    <td class="p-2.5">${boardBadge}</td>
+                    <td class="p-2.5">${renderBrokerBadge(row.brokerSignal)}</td>
+                    <td class="p-2.5 text-center text-[11px] font-semibold text-desk-amber">${escapeHTML(row.tier)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderAdminEmitenTable() {
+            const tbody = document.getElementById('admin-emiten-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            masterEmitenData.slice(0, 200).forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-2.5 num font-bold text-desk-emerald">${escapeHTML(row.ticker)}</td>
+                    <td class="p-2.5 text-white">${escapeHTML(row.name)}</td>
+                    <td class="p-2.5 text-desk-muted">${escapeHTML(row.sector)}</td>
+                    <td class="p-2.5 text-desk-sky">${escapeHTML(row.cap)}</td>
+                    <td class="p-2.5 text-white">${escapeHTML(row.board)}</td>
+                    <td class="p-2.5 text-desk-amber font-semibold">${escapeHTML(row.tier)}</td>
+                    <td class="p-2.5 text-center">
+                        <button onclick="deleteEmiten('${escapeHTML(row.ticker)}')" class="px-2 py-0.5 rounded bg-desk-rose/15 hover:bg-desk-rose text-desk-rose hover:text-black text-[10px] font-bold cursor-pointer">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function populateGapSelector() {
+            const sel = document.getElementById('gap-ticker-select');
+            sel.innerHTML = '';
+            eodWatchlistData.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.ticker;
+                opt.textContent = `${item.ticker} (Close: ${item.close} | Pivot: ${item.pivot})`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function validatePreOpeningGap() {
+            const ticker = document.getElementById('gap-ticker-select').value;
+            const iep = parseFloat(document.getElementById('gap-iep-input').value) || 0;
+            const badge = document.getElementById('gap-verdict-badge');
+            const stock = eodWatchlistData.find(x => x.ticker === ticker);
+
+            if (!stock || iep <= 0) {
+                badge.className = 'px-3 py-1 rounded-md bg-desk-bg border border-desk-border text-desk-muted text-xs font-semibold';
+                badge.textContent = 'Menunggu input harga IEP pembukaan...';
+                return;
+            }
+
+            const gapPct = ((iep - stock.close) / stock.close) * 100;
+            if (iep <= stock.cutLoss) {
+                badge.className = 'px-3 py-1 rounded-md bg-desk-rose/15 border border-desk-rose/40 text-desk-rose text-xs font-bold';
+                badge.textContent = `BATAL: Gap Down di bawah Cut Loss (${gapPct.toFixed(2)}%)`;
+            } else if (gapPct > 3.0) {
+                badge.className = 'px-3 py-1 rounded-md bg-desk-rose/15 border border-desk-rose/40 text-desk-rose text-xs font-bold';
+                badge.textContent = `HINDARI FOMO: Gap Up terlalu tinggi (+${gapPct.toFixed(2)}%)`;
+            } else if (gapPct > 1.2) {
+                badge.className = 'px-3 py-1 rounded-md bg-desk-amber/15 border border-desk-amber/40 text-desk-amber text-xs font-bold';
+                badge.textContent = `TUNGGU PULLBACK ke area Pivot ${stock.pivot} (+${gapPct.toFixed(2)}%)`;
+            } else {
+                badge.className = 'px-3 py-1 rounded-md bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald text-xs font-bold';
+                badge.textContent = `VALID ENTRY: Harga pembukaan ideal (${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(2)}%)`;
+            }
+        }
+
+        function openChartDrawer(row) {
+            const drawer = document.getElementById('chart-drawer');
+            document.getElementById('drawer-title').textContent = `IDX:${row.ticker} — ${row.name || ''}`;
+            document.getElementById('drawer-levels').textContent = `Pivot: ${row.pivot} | Fib: ${row.fibZone} | Entry: ${row.entryZone} | SL: ${row.cutLoss} | TP1: ${row.tp1}`;
+            const container = document.getElementById('tv-chart-container');
+            container.innerHTML = '';
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=IDX%3A${encodeURIComponent(row.ticker)}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=090B0E&theme=dark&style=1&timezone=Asia%2FJakarta`;
+            iframe.className = 'w-full h-full border-0';
+            container.appendChild(iframe);
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function closeChartDrawer() {
+            document.getElementById('chart-drawer').classList.add('hidden');
+            document.getElementById('chart-drawer').classList.remove('flex');
+        }
+
+        function renderNewsWire(regionFilter = 'ALL') {
+            const container = document.getElementById('news-wire-list');
+            container.innerHTML = '';
+            newsFeedData.filter(n => regionFilter === 'ALL' || n.region === regionFilter).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'p-3 hover:bg-desk-hover flex items-center justify-between gap-3';
+                div.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-desk-elevated text-desk-sky text-[10px] font-bold">${escapeHTML(item.region)}</span>
+                        <span class="num text-desk-muted text-[11px]">${escapeHTML(item.time)}</span>
+                        <span class="text-white text-xs font-medium">${escapeHTML(item.title)}</span>
+                    </div>
+                    <span class="text-[11px] text-desk-muted shrink-0">${escapeHTML(item.source)}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterNews(region, btnEl) {
+            document.querySelectorAll('.news-reg-btn').forEach(b => {
+                b.className = 'news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'news-reg-btn px-2.5 py-1 rounded bg-desk-emerald text-black font-bold text-[11px] cursor-pointer';
+            renderNewsWire(region);
+        }
+
+        function renderPortfolioGuard() {
+            const tbody = document.getElementById('portfolio-table-body');
+            const equity = parseFloat(document.getElementById('calc-equity').value) || 100000000;
+            tbody.innerHTML = '';
+            const sectorTotals = {};
+
+            activePortfolioData.forEach(pos => {
+                const val = pos.lot * 100 * pos.lastPrice;
+                const pnl = (pos.lastPrice - pos.avgBuy) * 100 * pos.lot;
+                const eqPct = (val / equity) * 100;
+                sectorTotals[pos.sector] = (sectorTotals[pos.sector] || 0) + eqPct;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 num font-bold text-white">${escapeHTML(pos.ticker)}</td>
+                    <td class="p-3 text-desk-sky font-medium">${escapeHTML(pos.sector)}</td>
+                    <td class="p-3 text-right num text-white">${pos.lot}</td>
+                    <td class="p-3 text-right num text-desk-muted">${pos.avgBuy.toLocaleString('id-ID')}</td>
+                    <td class="p-3 text-right num text-white font-semibold">${pos.lastPrice.toLocaleString('id-ID')}</td>
+                    <td class="p-3 text-right num text-desk-rose">${pos.sl.toLocaleString('id-ID')}</td>
+                    <td class="p-3 text-right num text-white">Rp ${val.toLocaleString('id-ID')}</td>
+                    <td class="p-3 text-right num font-bold text-desk-amber">${eqPct.toFixed(1)}%</td>
+                    <td class="p-3 text-right num font-bold ${pnl >= 0 ? 'text-desk-emerald' : 'text-desk-rose'}">${pnl >= 0 ? '+' : ''}Rp ${pnl.toLocaleString('id-ID')}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            let maxSec = '', maxPct = 0;
+            for (const [sec, pct] of Object.entries(sectorTotals)) {
+                if (pct > maxPct) { maxPct = pct; maxSec = sec; }
+            }
+            const banner = document.getElementById('sector-warning-banner');
+            if (maxPct > 30) {
+                banner.classList.remove('hidden');
+                document.getElementById('sector-warning-text').textContent = `Peringatan Konsentrasi Sektor: Alokasi pada sektor ${maxSec} mencapai ${maxPct.toFixed(1)}% dari total ekuitas (batas aman: 30%).`;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function getBEITickSize(price) {
+            if (price < 200) return 1;
+            if (price < 500) return 2;
+            if (price < 2000) return 5;
+            if (price < 5000) return 10;
+            return 25;
+        }
+
+        function calculateAraArb() {
+            const prevClose = parseFloat(document.getElementById('ara-prev-close').value) || 0;
+            const board = document.getElementById('ara-board-type').value;
+            if (prevClose <= 0) return;
+
+            document.getElementById('ara-tick-size').textContent = `Rp ${getBEITickSize(prevClose)}`;
+            let araPct = 0.25, arbPct = 0.25;
+            if (board === 'FCA') {
+                araPct = 0.10; arbPct = 0.10;
+                document.getElementById('ara-pct-label').textContent = '+10% / -10% (FCA)';
+            } else {
+                if (prevClose >= 50 && prevClose <= 200) { araPct = 0.35; arbPct = 0.25; }
+                else if (prevClose > 200 && prevClose <= 5000) { araPct = 0.25; arbPct = 0.25; }
+                else { araPct = 0.20; arbPct = 0.20; }
+                document.getElementById('ara-pct-label').textContent = `+${(araPct*100).toFixed(0)}% / -${(arbPct*100).toFixed(0)}%`;
+            }
+            const rawAra = prevClose * (1 + araPct);
+            const rawArb = prevClose * (1 - arbPct);
+            const finalAra = Math.floor(rawAra / getBEITickSize(rawAra)) * getBEITickSize(rawAra);
+            const finalArb = Math.ceil(rawArb / getBEITickSize(rawArb)) * getBEITickSize(rawArb);
+
+            document.getElementById('ara-upper-price').textContent = `Rp ${finalAra.toLocaleString('id-ID')}`;
+            document.getElementById('ara-lower-price').textContent = `Rp ${Math.max(50, finalArb).toLocaleString('id-ID')}`;
+        }
+
+        function calculatePositionSizing() {
+            const equity = parseFloat(document.getElementById('calc-equity').value) || 0;
+            const riskPct = parseFloat(document.getElementById('calc-risk-pct').value) || 0;
+            const entry = parseFloat(document.getElementById('calc-entry').value) || 0;
+            const sl = parseFloat(document.getElementById('calc-sl').value) || 0;
+            const tp = parseFloat(document.getElementById('calc-tp').value) || 0;
+
+            if (equity <= 0 || entry <= 0 || sl <= 0 || entry <= sl) {
+                document.getElementById('res-max-lot').textContent = 'SL Tidak Valid';
+                return;
+            }
+            const maxRiskIdr = equity * (riskPct / 100);
+            const riskPerLot = (entry - sl) * 100;
+            const maxLot = Math.floor(maxRiskIdr / riskPerLot);
+            const buyVal = maxLot * 100 * entry;
+            const slPct = ((entry - sl) / entry) * 100;
+            const estProfit = tp > entry ? (tp - entry) * 100 * maxLot : 0;
+            const rr = tp > entry ? ((tp - entry) / (entry - sl)).toFixed(2) : '0.00';
+
+            document.getElementById('res-max-lot').textContent = `${maxLot.toLocaleString('id-ID')} Lot`;
+            document.getElementById('res-buy-val').textContent = `Rp ${buyVal.toLocaleString('id-ID')}`;
+            document.getElementById('res-risk-idr').textContent = `Rp ${Math.round(maxLot * riskPerLot).toLocaleString('id-ID')}`;
+            document.getElementById('res-sl-pct').textContent = `-${slPct.toFixed(2)}%`;
+            document.getElementById('res-tp-idr').textContent = `+Rp ${Math.round(estProfit).toLocaleString('id-ID')}`;
+            document.getElementById('res-rr-ratio').textContent = `1 : ${rr}`;
+        }
+
+        function sendToRiskCalc(entry, sl, tp) {
+            document.getElementById('calc-entry').value = entry;
+            document.getElementById('calc-sl').value = sl;
+            document.getElementById('calc-tp').value = tp;
+            calculatePositionSizing();
+            switchTab('tab-risk', 'sub-risk-calc');
+            showToast('Parameter harga dimuat ke kalkulator risiko.');
+        }
+
+        function renderJournalTable() {
+            const tbody = document.getElementById('journal-table-body');
+            tbody.innerHTML = '';
+            journalData.forEach(tr => {
+                const buyVal = tr.lot * 100 * tr.buy;
+                const sellVal = tr.lot * 100 * tr.sell;
+                const grossPnl = sellVal - buyVal;
+                const fees = (buyVal * 0.0015) + (sellVal * 0.0025);
+                const netPnl = grossPnl - fees;
+                const retPct = (netPnl / buyVal) * 100;
+                const pnlClass = netPnl >= 0 ? 'text-desk-emerald' : 'text-desk-rose';
+
+                const rowEl = document.createElement('tr');
+                rowEl.innerHTML = `
+                    <td class="p-2.5 num text-desk-muted">${escapeHTML(tr.date)}</td>
+                    <td class="p-2.5 num font-bold text-white">${escapeHTML(tr.ticker)}</td>
+                    <td class="p-2.5 text-right num text-white">${tr.lot}</td>
+                    <td class="p-2.5 text-right num text-desk-muted">${tr.buy.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num text-white">${tr.sell.toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num ${pnlClass}">${grossPnl >= 0 ? '+' : ''}${Math.round(grossPnl).toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num font-bold ${pnlClass}">${netPnl >= 0 ? '+' : ''}${Math.round(netPnl).toLocaleString('id-ID')}</td>
+                    <td class="p-2.5 text-right num ${pnlClass}">${retPct >= 0 ? '+' : ''}${retPct.toFixed(2)}%</td>
+                    <td class="p-2.5 text-desk-amber text-[11px] font-medium">${escapeHTML(tr.tag)}</td>
+                `;
+                tbody.appendChild(rowEl);
+            });
+        }
+
+        function addJournalEntry(e) {
+            e.preventDefault();
+            const entry = {
+                date: new Date().toISOString().split('T')[0],
+                ticker: document.getElementById('j-ticker').value.trim().toUpperCase(),
+                lot: parseInt(document.getElementById('j-lot').value, 10),
+                buy: parseFloat(document.getElementById('j-buy').value),
+                sell: parseFloat(document.getElementById('j-sell').value),
+                tag: document.getElementById('j-tag').value
+            };
+            journalData.unshift(entry);
+            renderJournalTable();
+            e.target.reset();
+            showToast(`Transaksi ${entry.ticker} dicatat ke jurnal.`);
+            callSecureBackend('ADD_JOURNAL_TRADE', entry);
+        }
+
+        // =========================================================================
+        // 6. SECURITY VAULT & API GATEWAY
+        // =========================================================================
+        function saveSecuritySession() {
+            const url = document.getElementById('sec-gas-url').value.trim();
+            const token = document.getElementById('sec-api-token').value.trim();
+            const newPin = document.getElementById('sec-admin-pin').value.trim();
+
+            if (newPin) sessionStorage.setItem('IDX_ADMIN_PIN', newPin);
+            if (!url || !token) { showToast('URL Apps Script dan X-Terminal-Key wajib diisi.'); return; }
+
+            sessionStorage.setItem('IDX_GAS_URL', url);
+            sessionStorage.setItem('IDX_TERM_TOKEN', token);
+            updateConnBadge();
+            showToast('Sesi API terenkripsi berhasil disimpan.');
+            syncBackendData();
+        }
+
+        function clearSecuritySession() {
+            sessionStorage.removeItem('IDX_GAS_URL');
+            sessionStorage.removeItem('IDX_TERM_TOKEN');
+            updateConnBadge();
+            showToast('Kredensial sesi dibersihkan.');
+        }
+
+        function updateConnBadge() {
+            const hasAuth = sessionStorage.getItem('IDX_GAS_URL') && sessionStorage.getItem('IDX_TERM_TOKEN');
+            const badge = document.getElementById('conn-badge');
+            if (hasAuth) {
+                badge.textContent = 'Connected (GAS)';
+                badge.className = 'px-2.5 py-1 rounded bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald text-[11px] font-semibold';
+            } else {
+                badge.textContent = 'Local Cache';
+                badge.className = 'px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted text-[11px] font-medium';
+            }
+        }
+
+        async function callSecureBackend(action, payload = {}) {
+            const gasUrl = sessionStorage.getItem('IDX_GAS_URL');
+            const token = sessionStorage.getItem('IDX_TERM_TOKEN');
+            if (!gasUrl || !token) return null;
+
+            try {
+                const response = await fetch(gasUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ authToken: token, action: action, payload: payload })
+                });
+                const result = await response.json();
+                if (result.status === 'error') { showToast('API Error: ' + result.message); return null; }
+                return result.data;
+            } catch (err) {
+                showToast('Gagal terhubung ke server Apps Script.');
+                return null;
+            }
+        }
+
+        async function syncBackendData() {
+            showToast('Menyinkronkan data dari Google Sheets...');
+            const data = await callSecureBackend('GET_ALL_TERMINAL_DATA');
+            if (data) {
+                if (data.eodWatchlist && data.eodWatchlist.length) eodWatchlistData = data.eodWatchlist;
+                if (data.masterEmiten && data.masterEmiten.length) masterEmitenData = data.masterEmiten;
+                if (data.brokerPillars) { BROKER_PILLARS = data.brokerPillars; syncBrokerPillarDisplays(); }
+                if (data.adminParams) adminAlgoParams = data.adminParams;
+                if (data.newsFeed && data.newsFeed.length) newsFeedData = data.newsFeed;
+                renderAll();
+                showToast('Sinkronisasi selesai.');
+            }
+        }
+
+        function triggerManualEodScan() {
+            const batchIndex = parseInt(document.getElementById('eod-batch-select').value, 10) || 0;
+            showToast(`Menjalankan pemindaian EOD (Batch ${batchIndex})...`);
+            callSecureBackend('RUN_EOD_SCREENER', { batchIndex }).then(res => {
+                if (res && res.length) {
+                    eodWatchlistData = res;
+                    renderEodTable();
+                    showToast(`Pemindaian Batch ${batchIndex} selesai.`);
+                }
+            });
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function filterCurrentTab() {
+            renderEodTable();
+            renderEmitenTable();
+        }
+
+        function updateWibClock() {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Jakarta', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('wib-clock').textContent = now.toLocaleTimeString('id-ID', options) + ' WIB';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                document.getElementById('global-ticker-search').focus();
+            } else if (e.key === 'Escape') {
+                closeAdminAuthModal();
+                closeChartDrawer();
+            }
+        });
+
+        function renderAll() {
+            renderEodTable();
+            renderEmitenTable();
+            renderNewsWire();
+            renderPortfolioGuard();
+            renderJournalTable();
+            calculatePositionSizing();
+            calculateAraArb();
+            syncBrokerPillarDisplays();
+        }
+
+        window.onload = function() {
+            updateConnBadge();
+            if (isAdminUnlocked()) {
+                const badge = document.getElementById('admin-lock-icon');
+                badge.textContent = 'Unlocked';
+                badge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald';
+            }
+            renderAll();
+            updateWibClock();
+            setInterval(updateWibClock, 1000);
+        };
+    </script>
+</body>
+</html>
