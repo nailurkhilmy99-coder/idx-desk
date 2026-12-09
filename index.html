@@ -116,16 +116,14 @@
             <div class="flex items-center gap-2 pr-4 border-r border-desk-border shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-desk-emerald" id="sys-status-dot"></span>
                 <span class="font-extrabold tracking-tight text-white text-sm">IDX<span class="text-desk-emerald">Desk</span></span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-desk-elevated text-desk-muted">v4.7</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-desk-elevated text-desk-muted">v5.2</span>
             </div>
 
-            <div class="flex items-center gap-5 text-xs shrink-0">
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">IHSG</span> <span class="num font-bold text-white">7,342.15</span> <span class="num text-desk-emerald font-semibold">+0.68%</span></div>
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">USD/IDR</span> <span class="num font-semibold text-white">15,840</span> <span class="num text-desk-rose">-0.22%</span></div>
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Coal</span> <span class="num font-semibold text-white">138.4</span> <span class="num text-desk-emerald">+1.85%</span></div>
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Nickel</span> <span class="num font-semibold text-white">16,120</span> <span class="num text-desk-rose">-0.74%</span></div>
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Gold</span> <span class="num font-semibold text-white">2,684.5</span> <span class="num text-desk-emerald">+1.12%</span></div>
-                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">CPO</span> <span class="num font-semibold text-white">4,890</span> <span class="num text-desk-emerald">+0.95%</span></div>
+            <div class="flex items-center gap-5 text-xs shrink-0" id="live-indices-bar">
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">IHSG</span> <span id="idx-ihsg-price" class="num font-bold text-white">--</span> <span id="idx-ihsg-chg" class="num text-desk-muted font-semibold">--</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">USD/IDR</span> <span id="idx-usdidr-price" class="num font-semibold text-white">--</span> <span id="idx-usdidr-chg" class="num text-desk-muted">--</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">Gold</span> <span id="idx-gold-price" class="num font-semibold text-white">--</span> <span id="idx-gold-chg" class="num text-desk-muted">--</span></div>
+                <div class="flex items-center gap-1.5"><span class="text-desk-muted font-medium">WTI Oil</span> <span id="idx-oil-price" class="num font-semibold text-white">--</span> <span id="idx-oil-chg" class="num text-desk-muted">--</span></div>
             </div>
         </div>
 
@@ -217,9 +215,7 @@
     <!-- MAIN WORKSTATION CONTAINER -->
     <main class="flex-1 p-3 md:p-4 max-w-[1600px] w-full mx-auto">
 
-        <!-- ===================================================================== -->
-        <!-- TAB 1: EOD TOP PICKS                                                  -->
-        <!-- ===================================================================== -->
+        <!-- TAB 1: EOD TOP PICKS -->
         <section id="tab-eod" class="tab-content block space-y-3">
             <div class="bg-desk-surface border border-desk-border rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -289,9 +285,7 @@
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 2: UNIVERSE DIRECTORY & SMART-MONEY BROKER PARSER                 -->
-        <!-- ===================================================================== -->
+        <!-- TAB 2: UNIVERSE DIRECTORY & SMART-MONEY BROKER PARSER -->
         <section id="tab-emiten" class="tab-content hidden space-y-3">
             <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -305,7 +299,6 @@
                 <span class="text-[11px] text-desk-muted px-2">Pembaruan database master dilakukan melalui menu Admin Console</span>
             </div>
 
-            <!-- 2.1 IDX UNIVERSE DIRECTORY -->
             <div id="sub-emiten-dir" class="subtab-content block">
                 <div class="bg-desk-surface border border-desk-border rounded-lg overflow-hidden">
                     <div class="p-3 border-b border-desk-border flex flex-wrap items-center justify-between gap-2">
@@ -347,8 +340,9 @@
                                 <tr class="text-[11px] font-semibold text-desk-muted uppercase">
                                     <th class="p-2.5">Kode</th>
                                     <th class="p-2.5">Nama Perusahaan</th>
+                                    <th class="p-2.5 text-right">Harga Live</th>
+                                    <th class="p-2.5 text-right">%Chg</th>
                                     <th class="p-2.5">Sektor / Sub-Sektor</th>
-                                    <th class="p-2.5">Kapitalisasi</th>
                                     <th class="p-2.5">Status Papan</th>
                                     <th class="p-2.5">Sinyal Broker</th>
                                     <th class="p-2.5 text-center">Tier</th>
@@ -360,7 +354,6 @@
                 </div>
             </div>
 
-            <!-- 2.2 SMART-MONEY BROKER FLOW ANALYZER -->
             <div id="sub-emiten-broker" class="subtab-content hidden space-y-3">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div class="bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2">
@@ -441,9 +434,7 @@
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 3: MACRO, NEWS & COMMODITY CATALYST                               -->
-        <!-- ===================================================================== -->
+        <!-- TAB 3: MACRO, NEWS & COMMODITY CATALYST -->
         <section id="tab-catalyst" class="tab-content hidden space-y-3">
             <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center gap-1.5">
                 <button onclick="switchSubTab('tab-catalyst', 'sub-cat-news')" id="btn-sub-cat-news" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
@@ -569,9 +560,7 @@
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 4: RISK, SIZING & SECTOR EXPOSURE GUARD                           -->
-        <!-- ===================================================================== -->
+        <!-- TAB 4: RISK, SIZING & SECTOR EXPOSURE GUARD -->
         <section id="tab-risk" class="tab-content hidden space-y-3">
             <div class="bg-desk-surface border border-desk-border rounded-lg p-2 flex flex-wrap items-center gap-1.5">
                 <button onclick="switchSubTab('tab-risk', 'sub-risk-calc')" id="btn-sub-risk-calc" class="sub-pill active px-3 py-1.5 text-xs font-semibold cursor-pointer">
@@ -685,9 +674,7 @@
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 5: TRADING JOURNAL                                                -->
-        <!-- ===================================================================== -->
+        <!-- TAB 5: TRADING JOURNAL -->
         <section id="tab-journal" class="tab-content hidden space-y-3">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div class="bg-desk-surface border border-desk-border rounded-lg p-3">
@@ -771,9 +758,7 @@
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 6: PROTECTED ADMIN CONSOLE                                        -->
-        <!-- ===================================================================== -->
+        <!-- TAB 6: PROTECTED ADMIN CONSOLE -->
         <section id="tab-admin" class="tab-content hidden space-y-3">
             <div class="bg-desk-surface border border-desk-rose/50 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -873,7 +858,7 @@
                         <div>
                             <div class="border-b border-desk-border pb-1.5 flex flex-wrap justify-between items-center gap-1">
                                 <span class="font-bold text-white">Bulk Importer (Copy-Paste Langsung dari Excel BEI / CSV)</span>
-                                <span class="text-[11px] text-desk-emerald font-medium">Mendukung format asli Daftar Saham BEI (No | Kode | Nama | Papan)</span>
+                                <span class="text-[11px] text-desk-emerald font-medium">Mendukung format asli Daftar Saham BEI</span>
                             </div>
                             <textarea id="bulk-emiten-textarea" rows="8" placeholder="Buka file Excel 'Daftar Saham - 20261209.xlsx' dari website BEI, blok semua baris (Ctrl+A / drag), lalu Copy & Paste langsung ke sini...&#10;&#10;Contoh format Excel BEI yang otomatis dikenali:&#10;1	AALI	Astra Agro Lestari Tbk.	09 Des 1997	1.924.688.333	Utama&#10;2	ABBA	Mahaka Media Tbk.	03 Apr 2002	3.935.892.857	Pemantauan Khusus" class="num w-full mt-2 bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md p-2.5 text-white text-xs outline-none"></textarea>
                         </div>
@@ -917,7 +902,7 @@
                 <div class="bg-desk-surface border border-desk-border rounded-lg p-4 space-y-3">
                     <div class="border-b border-desk-border pb-2 flex justify-between items-center">
                         <h3 class="font-bold text-white text-sm">Pengaturan Whitelist Kode Broker Utama & Tambahan Utama</h3>
-                        <span class="text-[11px] text-desk-muted">Pisahkan kode dengan koma (cth: AK, BK, ZP, YU, YP)</span>
+                        <span class="text-[11px] text-desk-muted">Pisahkan kode dengan koma</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div>
@@ -1061,7 +1046,7 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & INITIAL DATA
+        // 1. STATE & INITIAL DATA (100% REAL MARKET FEED READY)
         // =========================================================================
         let BROKER_PILLARS = {
             FOREIGN_UTAMA: ['AK', 'BK', 'ZP', 'YU', 'YP'],
@@ -1076,65 +1061,27 @@
         };
 
         let masterEmitenData = [
-            { ticker: 'BBCA', name: 'Bank Central Asia Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'BBRI', name: 'Bank Rakyat Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'BMRI', name: 'Bank Mandiri (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'BBNI', name: 'Bank Negara Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
-            { ticker: 'ADRO', name: 'Alamtri Resources Indonesia Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'AADI', name: 'Adaro Andalan Indonesia Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'ITMG', name: 'Indo Tambangraya Megah Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'PTBA', name: 'Bukit Asam Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
-            { ticker: 'UNTR', name: 'United Tractors Tbk.', sector: 'ENERGY', subSector: 'Heavy Equip', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'AMMN', name: 'Amman Mineral Internasional Tbk.', sector: 'BASIC_MAT', subSector: 'Copper & Gold', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'ANTM', name: 'Aneka Tambang Tbk.', sector: 'BASIC_MAT', subSector: 'Gold & Nickel', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'MDKA', name: 'Merdeka Copper Gold Tbk.', sector: 'BASIC_MAT', subSector: 'Copper & Gold', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'INCO', name: 'Vale Indonesia Tbk.', sector: 'BASIC_MAT', subSector: 'Nickel', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'DISTRIBUTION' },
-            { ticker: 'TLKM', name: 'Telkom Indonesia (Persero) Tbk.', sector: 'INFRA', subSector: 'Telecom', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'LOCAL_ABSORB' },
-            { ticker: 'ICBP', name: 'Indofood CBP Sukses Makmur Tbk.', sector: 'CONSUMER', subSector: 'Food & Bev', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'AMRT', name: 'Sumber Alfaria Trijaya Tbk.', sector: 'CONSUMER', subSector: 'Retail', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' },
-            { ticker: 'ASII', name: 'Astra International Tbk.', sector: 'INDUSTRIALS', subSector: 'Conglomerate', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'FOREIGN_ACCUM' },
-            { ticker: 'PANI', name: 'Pantai Indah Kapuk Dua Tbk.', sector: 'PROPERTY', subSector: 'Property', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', brokerSignal: 'STRONG_ACCUM' }
+            { ticker: 'BBCA', name: 'Bank Central Asia Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'BBRI', name: 'Bank Rakyat Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'FOREIGN_ACCUM' },
+            { ticker: 'BMRI', name: 'Bank Mandiri (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'BBNI', name: 'Bank Negara Indonesia (Persero) Tbk.', sector: 'FINANCIALS', subSector: 'Banking', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'LOCAL_ABSORB' },
+            { ticker: 'ADRO', name: 'Alamtri Resources Indonesia Tbk.', sector: 'ENERGY', subSector: 'Coal', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'ANTM', name: 'Aneka Tambang Tbk.', sector: 'BASIC_MAT', subSector: 'Gold & Nickel', cap: 'MID_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'STRONG_ACCUM' },
+            { ticker: 'TLKM', name: 'Telkom Indonesia (Persero) Tbk.', sector: 'INFRA', subSector: 'Telecom', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'LOCAL_ABSORB' },
+            { ticker: 'ASII', name: 'Astra International Tbk.', sector: 'INDUSTRIALS', subSector: 'Conglomerate', cap: 'BIG_CAP', board: 'NORMAL', tier: 'TIER_1', price: 0, chg: 0, brokerSignal: 'FOREIGN_ACCUM' }
         ];
 
-        let eodWatchlistData = [
-            {
-                ticker: 'ADRO', name: 'Alamtri Resources Indonesia Tbk.', sector: 'ENERGY', score: 95, strategy: 'SMART_MONEY', brokerStatus: 'STRONG_ACCUM',
-                close: 3840, chgPct: 3.78, pivot: 3790, fibZone: '3720 - 3760',
-                entryZone: '3790 - 3840', s1: 3710, s2: 3640, cutLoss: 3680,
-                tp1: 3960, tp2: 4080, rr: '1 : 2.1'
-            },
-            {
-                ticker: 'ANTM', name: 'Aneka Tambang Tbk.', sector: 'BASIC_MAT', score: 91, strategy: 'SMART_MONEY', brokerStatus: 'STRONG_ACCUM',
-                close: 1620, chgPct: 2.85, pivot: 1605, fibZone: '1575 - 1595',
-                entryZone: '1595 - 1620', s1: 1570, s2: 1540, cutLoss: 1555,
-                tp1: 1680, tp2: 1735, rr: '1 : 1.9'
-            },
-            {
-                ticker: 'BBCA', name: 'Bank Central Asia Tbk.', sector: 'FINANCIALS', score: 88, strategy: 'PULLBACK', brokerStatus: 'FOREIGN_ACCUM',
-                close: 10350, chgPct: 1.22, pivot: 10300, fibZone: '10200 - 10275',
-                entryZone: '10250 - 10325', s1: 10175, s2: 10050, cutLoss: 10125,
-                tp1: 10550, tp2: 10725, rr: '1 : 1.8'
-            }
-        ];
+        // 100% Tanpa Data Dummy - Terisi otomatis dari Google Sheets & Yahoo Finance
+        let eodWatchlistData = [];
 
         let newsFeedData = [
-            { time: '16:45 WIB', region: 'INDO', title: 'ADRO Umumkan Jadwal Pembagian Dividen Tunai Interim Tahun Buku Berjalan', source: 'Keterbukaan Informasi IDX' },
-            { time: '16:15 WIB', region: 'US', title: 'Yield US Treasury 10-Tahun Melandai, Indeks Wall Street Dibuka Menguat', source: 'Reuters US' },
-            { time: '15:40 WIB', region: 'EROPA', title: 'Bursa Eropa Bergerak Variatif Menanti Rilis Data Inflasi Zona Euro & ECB', source: 'Financial Times' },
-            { time: '14:50 WIB', region: 'ASIA', title: 'Bursa Saham Asia Ditutup Hijau Dipimpin Indeks Nikkei 225 (+1.15%)', source: 'Nikkei Asia' },
-            { time: '13:20 WIB', region: 'INDO', title: 'Investor Asing Catatkan Net Buy Rp 640 Miliar pada Saham Big Banks BEI', source: 'Kontan Investasi' }
+            { time: 'TODAY', region: 'INDO', title: 'Menunggu sinkronisasi RSS berita pasar modal Indonesia (Kontan & CNBC)...', source: 'System Feed' }
         ];
 
-        let activePortfolioData = [
-            { ticker: 'ADRO', sector: 'ENERGY', lot: 55, avgBuy: 3680, lastPrice: 3840, sl: 3580 },
-            { ticker: 'PTBA', sector: 'ENERGY', lot: 50, avgBuy: 2920, lastPrice: 2980, sl: 2820 },
-            { ticker: 'BBCA', sector: 'FINANCIALS', lot: 20, avgBuy: 10150, lastPrice: 10350, sl: 9950 }
-        ];
+        let activePortfolioData = [];
 
         let journalData = [
-            { date: '2026-12-07', ticker: 'ADRO', lot: 25, buy: 3680, sell: 3840, tag: '#SmartMoneyAccum' },
-            { date: '2026-12-06', ticker: 'BBCA', lot: 10, buy: 10150, sell: 10350, tag: '#FibRetracement' },
-            { date: '2026-12-05', ticker: 'INCO', lot: 20, buy: 3920, sell: 3810, tag: '#FOMO_Mistake' }
+            { date: '2026-12-07', ticker: 'ADRO', lot: 25, buy: 3680, sell: 3840, tag: '#SmartMoneyAccum' }
         ];
 
         // =========================================================================
@@ -1212,7 +1159,7 @@
         }
 
         function saveAdminBrokerPillars() {
-            const parseCodes = (id) => document.getElementById(id).value.toUpperCase().split(/[\s,]+/).filter(Boolean);
+            const parseCodes = function(id) { return document.getElementById(id).value.toUpperCase().split(/[\s,]+/).filter(Boolean); };
             BROKER_PILLARS.FOREIGN_UTAMA = parseCodes('adm-brk-fu');
             BROKER_PILLARS.FOREIGN_TAMBAHAN = parseCodes('adm-brk-ft');
             BROKER_PILLARS.DOMESTIC_UTAMA = parseCodes('adm-brk-du');
@@ -1263,17 +1210,19 @@
                 cap: document.getElementById('inp-cap').value,
                 board: document.getElementById('inp-board').value,
                 tier: document.getElementById('inp-tier').value,
+                price: 0,
+                chg: 0,
                 brokerSignal: 'NEUTRAL'
             };
 
-            const existingIdx = masterEmitenData.findIndex(x => x.ticker === ticker);
-            if (existingIdx > -1) masterEmitenData[existingIdx] = { ...masterEmitenData[existingIdx], ...newRecord };
+            const existingIdx = masterEmitenData.findIndex(function(x) { return x.ticker === ticker; });
+            if (existingIdx > -1) masterEmitenData[existingIdx] = Object.assign({}, masterEmitenData[existingIdx], newRecord);
             else masterEmitenData.unshift(newRecord);
 
             renderEmitenTable();
             renderAdminEmitenTable();
             document.getElementById('form-emiten').reset();
-            showToast(`Emiten ${ticker} berhasil disimpan.`);
+            showToast('Emiten ' + ticker + ' berhasil disimpan.');
             callSecureBackend('UPSERT_EMITEN', newRecord);
         }
 
@@ -1286,11 +1235,10 @@
             const parsedRecords = [];
             const validSectors = ['FINANCIALS', 'ENERGY', 'BASIC_MAT', 'INFRA', 'CONSUMER', 'INDUSTRIALS', 'HEALTHCARE', 'PROPERTY', 'TECH'];
 
-            lines.forEach(line => {
-                // Mendukung Copy-Paste langsung dari Excel BEI (Tab-separated) maupun CSV (Koma / Titik Koma)
-                const cols = line.includes('\t')
-                    ? line.split('\t').map(s => s.trim())
-                    : line.split(/[,;]+/).map(s => s.trim());
+            lines.forEach(function(line) {
+                const cols = line.indexOf('\t') !== -1
+                    ? line.split('\t').map(function(s) { return s.trim(); })
+                    : line.split(/[,;]+/).map(function(s) { return s.trim(); });
 
                 let ticker = '';
                 let name = '';
@@ -1298,26 +1246,23 @@
                 let board = 'NORMAL';
                 let cap = 'SMALL_CAP';
 
-                // Deteksi otomatis apakah kolom 0 adalah nomor urut (1, 2, 3...) dari Excel BEI atau langsung kode emiten
                 if (/^\d+$/.test(cols[0]) && cols[1] && /^[A-Z]{4}$/i.test(cols[1].replace(/[^A-Za-z]/g, ''))) {
                     ticker = cols[1].toUpperCase().replace(/[^A-Z]/g, '');
-                    name = cols[2] || `${ticker} Tbk.`;
+                    name = cols[2] || (ticker + ' Tbk.');
 
-                    // Deteksi Papan Pencatatan pada kolom terakhir (Utama / Pengembangan / Akselerasi / Pemantauan Khusus)
                     const fullRowText = cols.join(' ').toUpperCase();
-                    if (fullRowText.includes('PEMANTAUAN KHUSUS') || fullRowText.includes('FCA')) {
+                    if (fullRowText.indexOf('PEMANTAUAN KHUSUS') !== -1 || fullRowText.indexOf('FCA') !== -1) {
                         board = 'FCA';
-                    } else if (fullRowText.includes('UTAMA')) {
+                    } else if (fullRowText.indexOf('UTAMA') !== -1) {
                         cap = 'MID_CAP';
                     }
                 } else if (cols[0] && /^[A-Z]{4}$/i.test(cols[0].replace(/[^A-Za-z]/g, ''))) {
-                    // Format standar: KODE, NAMA PERUSAHAAN, SEKTOR
                     ticker = cols[0].toUpperCase().replace(/[^A-Z]/g, '');
-                    name = cols[1] || `${ticker} Tbk.`;
+                    name = cols[1] || (ticker + ' Tbk.');
                     if (cols[2]) {
                         const rawSec = cols[2].toUpperCase();
-                        if (validSectors.includes(rawSec)) sector = rawSec;
-                        else if (rawSec.includes('PEMANTAUAN') || rawSec.includes('FCA')) board = 'FCA';
+                        if (validSectors.indexOf(rawSec) !== -1) sector = rawSec;
+                        else if (rawSec.indexOf('PEMANTAUAN') !== -1 || rawSec.indexOf('FCA') !== -1) board = 'FCA';
                     }
                 }
 
@@ -1330,22 +1275,22 @@
                         cap: cap,
                         board: board,
                         tier: defaultTier,
+                        price: 0,
+                        chg: 0,
                         brokerSignal: 'NEUTRAL'
                     });
                 }
             });
 
             if (parsedRecords.length === 0) {
-                showToast('Tidak ada kode emiten 4 huruf yang terdeteksi. Pastikan baris saham sudah tersalin.');
+                showToast('Tidak ada kode emiten 4 huruf yang terdeteksi.');
                 return;
             }
 
-            let addedLocal = 0;
-            parsedRecords.forEach(rec => {
-                const existIdx = masterEmitenData.findIndex(x => x.ticker === rec.ticker);
+            parsedRecords.forEach(function(rec) {
+                const existIdx = masterEmitenData.findIndex(function(x) { return x.ticker === rec.ticker; });
                 if (existIdx === -1) {
                     masterEmitenData.push(rec);
-                    addedLocal++;
                 } else {
                     masterEmitenData[existIdx].name = rec.name;
                     masterEmitenData[existIdx].board = rec.board;
@@ -1355,17 +1300,17 @@
             renderEmitenTable();
             renderAdminEmitenTable();
             document.getElementById('bulk-emiten-textarea').value = '';
-            showToast(`Memproses ${parsedRecords.length} emiten ke Google Sheets...`);
+            showToast('Memproses ' + parsedRecords.length + ' emiten ke Google Sheets...');
             await callSecureBackend('BULK_IMPORT_EMITEN', { records: parsedRecords });
-            showToast(`Selesai! ${parsedRecords.length} emiten dari daftar BEI berhasil disinkronkan.`);
+            showToast('Selesai! ' + parsedRecords.length + ' emiten BEI berhasil disinkronkan.');
         }
 
         function deleteEmiten(ticker) {
-            masterEmitenData = masterEmitenData.filter(x => x.ticker !== ticker);
+            masterEmitenData = masterEmitenData.filter(function(x) { return x.ticker !== ticker; });
             renderEmitenTable();
             renderAdminEmitenTable();
-            showToast(`Emiten ${ticker} dihapus dari master.`);
-            callSecureBackend('DELETE_EMITEN', { ticker });
+            showToast('Emiten ' + ticker + ' dihapus dari master.');
+            callSecureBackend('DELETE_EMITEN', { ticker: ticker });
         }
 
         // =========================================================================
@@ -1379,58 +1324,58 @@
             if (!/^[A-Z]{4}$/.test(ticker)) { showToast('Kode emiten harus 4 huruf.'); return; }
 
             let foreignBuy = 0, domesticBuy = 0, retailBuy = 0, retailSell = 0;
-            buyersRaw.forEach(c => {
-                if (BROKER_PILLARS.FOREIGN_UTAMA.includes(c)) foreignBuy += 2;
-                else if (BROKER_PILLARS.FOREIGN_TAMBAHAN.includes(c)) foreignBuy += 1;
-                if (BROKER_PILLARS.DOMESTIC_UTAMA.includes(c)) domesticBuy += 2;
-                else if (BROKER_PILLARS.DOMESTIC_TAMBAHAN.includes(c)) domesticBuy += 1;
-                if (BROKER_PILLARS.RETAIL.includes(c)) retailBuy += 2;
+            buyersRaw.forEach(function(c) {
+                if (BROKER_PILLARS.FOREIGN_UTAMA.indexOf(c) !== -1) foreignBuy += 2;
+                else if (BROKER_PILLARS.FOREIGN_TAMBAHAN.indexOf(c) !== -1) foreignBuy += 1;
+                if (BROKER_PILLARS.DOMESTIC_UTAMA.indexOf(c) !== -1) domesticBuy += 2;
+                else if (BROKER_PILLARS.DOMESTIC_TAMBAHAN.indexOf(c) !== -1) domesticBuy += 1;
+                if (BROKER_PILLARS.RETAIL.indexOf(c) !== -1) retailBuy += 2;
             });
-            sellersRaw.forEach(c => {
-                if (BROKER_PILLARS.RETAIL.includes(c)) retailSell += 1;
+            sellersRaw.forEach(function(c) {
+                if (BROKER_PILLARS.RETAIL.indexOf(c) !== -1) retailSell += 1;
             });
 
-            let signal = 'NEUTRAL', badgeText = 'NEUTRAL (0)', badgeClass = 'bg-desk-bg border-desk-border text-desk-muted', desc = `Arus transaksi broker pada ${ticker} cenderung berimbang.`;
+            let signal = 'NEUTRAL', badgeText = 'NEUTRAL (0)', badgeClass = 'bg-desk-bg border-desk-border text-desk-muted', desc = 'Arus transaksi broker pada ' + ticker + ' cenderung berimbang.';
             if (foreignBuy >= 2 && domesticBuy >= 2 && retailSell >= 1) {
                 signal = 'STRONG_ACCUM';
-                badgeText = `STRONG_ACCUM (+${adminAlgoParams.bonusStrong})`;
+                badgeText = 'STRONG_ACCUM (+' + adminAlgoParams.bonusStrong + ')';
                 badgeClass = 'bg-desk-emerald/15 border-desk-emerald/40 text-desk-emerald';
-                desc = `Akumulasi serentak oleh Foreign Utama & Domestic Utama pada ${ticker}, sementara Retail melakukan distribusi.`;
+                desc = 'Akumulasi serentak oleh Foreign Utama & Domestic Utama pada ' + ticker + ', sementara Retail melakukan distribusi.';
             } else if (foreignBuy >= 2 && retailBuy === 0) {
                 signal = 'FOREIGN_ACCUM';
-                badgeText = `FOREIGN_ACCUM (+${adminAlgoParams.bonusForeign})`;
+                badgeText = 'FOREIGN_ACCUM (+' + adminAlgoParams.bonusForeign + ')';
                 badgeClass = 'bg-desk-sky/15 border-desk-sky/40 text-desk-sky';
-                desc = `Penyerapan barang oleh broker Foreign Utama/Tambahan pada ${ticker}.`;
+                desc = 'Penyerapan barang oleh broker Foreign Utama/Tambahan pada ' + ticker + '.';
             } else if (domesticBuy >= 2 && foreignBuy === 0) {
                 signal = 'LOCAL_ABSORB';
                 badgeText = 'LOCAL_ABSORB (+10)';
                 badgeClass = 'bg-desk-emerald/10 border-desk-emerald/30 text-desk-emerald';
-                desc = `Institusi Domestik Utama menampung penawaran pada ${ticker}.`;
+                desc = 'Institusi Domestik Utama menampung penawaran pada ' + ticker + '.';
             } else if (retailBuy >= 2 && foreignBuy === 0 && domesticBuy === 0) {
                 signal = 'DISTRIBUTION';
-                badgeText = `DISTRIBUTION (${adminAlgoParams.penaltyDist})`;
+                badgeText = 'DISTRIBUTION (' + adminAlgoParams.penaltyDist + ')';
                 badgeClass = 'bg-desk-rose/15 border-desk-rose/40 text-desk-rose';
-                desc = `Peringatan Distribusi pada ${ticker}: Top Buyer didominasi Retail (${buyersRaw.join(', ')}). Hindari FOMO!`;
+                desc = 'Peringatan Distribusi pada ' + ticker + ': Top Buyer didominasi Retail (' + buyersRaw.join(', ') + '). Hindari FOMO!';
             }
 
             const badgeEl = document.getElementById('brk-result-badge');
-            badgeEl.className = `num px-2 py-0.5 rounded border text-[11px] font-bold ${badgeClass}`;
+            badgeEl.className = 'num px-2 py-0.5 rounded border text-[11px] font-bold ' + badgeClass;
             badgeEl.textContent = badgeText;
             document.getElementById('brk-result-desc').textContent = desc;
-            document.getElementById('brk-saved-ticker').textContent = `Tersinkron: ${ticker} [${signal}]`;
+            document.getElementById('brk-saved-ticker').textContent = 'Tersinkron: ' + ticker + ' [' + signal + ']';
 
-            const idx = masterEmitenData.findIndex(x => x.ticker === ticker);
+            const idx = masterEmitenData.findIndex(function(x) { return x.ticker === ticker; });
             if (idx > -1) { masterEmitenData[idx].brokerSignal = signal; renderEmitenTable(); }
-            callSecureBackend('UPDATE_BROKER_SIGNAL', { ticker, signal });
-            showToast(`Sinyal broker ${ticker} (${signal}) berhasil diterapkan.`);
+            callSecureBackend('UPDATE_BROKER_SIGNAL', { ticker: ticker, signal: signal });
+            showToast('Sinyal broker ' + ticker + ' (' + signal + ') berhasil diterapkan.');
         }
 
         // =========================================================================
         // 5. NAVIGATION & RENDER TABLES
         // =========================================================================
-        function switchTab(tabId, defaultSubId = null) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.main-tab').forEach(btn => {
+        function switchTab(tabId, defaultSubId) {
+            document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.add('hidden'); });
+            document.querySelectorAll('.main-tab').forEach(function(btn) {
                 btn.classList.remove('active');
                 btn.classList.remove('admin-active');
             });
@@ -1445,8 +1390,8 @@
 
         function switchSubTab(parentTabId, subTabId) {
             const parent = document.getElementById(parentTabId);
-            parent.querySelectorAll('.subtab-content').forEach(el => el.classList.add('hidden'));
-            parent.querySelectorAll('.sub-pill').forEach(btn => btn.classList.remove('active'));
+            parent.querySelectorAll('.subtab-content').forEach(function(el) { el.classList.add('hidden'); });
+            parent.querySelectorAll('.sub-pill').forEach(function(btn) { btn.classList.remove('active'); });
 
             document.getElementById(subTabId).classList.remove('hidden');
             const activeBtn = document.getElementById('btn-' + subTabId);
@@ -1454,11 +1399,11 @@
         }
 
         function renderBrokerBadge(status) {
-            if (status === 'STRONG_ACCUM') return `<span class="px-2 py-0.5 rounded bg-desk-emerald/15 text-desk-emerald text-[10px] font-bold">Strong Accum</span>`;
-            if (status === 'FOREIGN_ACCUM') return `<span class="px-2 py-0.5 rounded bg-desk-sky/15 text-desk-sky text-[10px] font-bold">Foreign Accum</span>`;
-            if (status === 'LOCAL_ABSORB') return `<span class="px-2 py-0.5 rounded bg-desk-emerald/10 text-desk-emerald text-[10px] font-semibold">Local Absorb</span>`;
-            if (status === 'DISTRIBUTION') return `<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">Distribution</span>`;
-            return `<span class="text-desk-muted text-[10px]">Neutral</span>`;
+            if (status === 'STRONG_ACCUM') return '<span class="px-2 py-0.5 rounded bg-desk-emerald/15 text-desk-emerald text-[10px] font-bold">Strong Accum</span>';
+            if (status === 'FOREIGN_ACCUM') return '<span class="px-2 py-0.5 rounded bg-desk-sky/15 text-desk-sky text-[10px] font-bold">Foreign Accum</span>';
+            if (status === 'LOCAL_ABSORB') return '<span class="px-2 py-0.5 rounded bg-desk-emerald/10 text-desk-emerald text-[10px] font-semibold">Local Absorb</span>';
+            if (status === 'DISTRIBUTION') return '<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">Distribution</span>';
+            return '<span class="text-desk-muted text-[10px]">Neutral</span>';
         }
 
         function renderEodTable() {
@@ -1467,43 +1412,49 @@
             const search = document.getElementById('global-ticker-search').value.toUpperCase();
             tbody.innerHTML = '';
 
-            const filtered = eodWatchlistData.filter(item => {
+            const filtered = eodWatchlistData.filter(function(item) {
                 const matchStrat = stratFilter === 'ALL' || item.strategy === stratFilter;
-                const matchSearch = !search || item.ticker.includes(search) || (item.name && item.name.toUpperCase().includes(search));
+                const matchSearch = !search || item.ticker.indexOf(search) !== -1 || (item.name && item.name.toUpperCase().indexOf(search) !== -1);
                 return matchStrat && matchSearch;
             });
 
-            filtered.forEach(row => {
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="12" class="p-6 text-center text-desk-muted">Belum ada data hasil screener. Pastikan Admin Console sudah terhubung lalu klik <strong class="text-desk-emerald">Jalankan Screener</strong> atau <strong class="text-white">Sync DB</strong> untuk menarik harga pasar terbaru.</td></tr>';
+                populateGapSelector();
+                return;
+            }
+
+            filtered.forEach(function(row) {
                 const tr = document.createElement('tr');
                 const chgClass = row.chgPct >= 0 ? 'text-desk-emerald' : 'text-desk-rose';
                 const chgSign = row.chgPct >= 0 ? '+' : '';
+                const rowJson = JSON.stringify(row).replace(/'/g, '&#39;');
 
-                tr.innerHTML = `
-                    <td class="p-2.5">
-                        <div class="flex items-center gap-1.5">
-                            <span class="num font-bold text-white cursor-pointer hover:text-desk-emerald underline" onclick='openChartDrawer(${JSON.stringify(row)})'>${escapeHTML(row.ticker)}</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-desk-elevated text-desk-muted font-medium">${escapeHTML(row.strategy)}</span>
-                        </div>
-                        <div class="text-[11px] text-desk-muted truncate max-w-[160px] mt-0.5">${escapeHTML(row.name || row.sector)}</div>
-                    </td>
-                    <td class="p-2.5">${renderBrokerBadge(row.brokerStatus)}</td>
-                    <td class="p-2.5 text-right num font-bold text-desk-emerald">${row.score}</td>
-                    <td class="p-2.5 text-right num">
-                        <span class="text-white font-semibold">${row.close.toLocaleString('id-ID')}</span>
-                        <span class="text-[11px] ${chgClass} ml-1">${chgSign}${row.chgPct.toFixed(2)}%</span>
-                    </td>
-                    <td class="p-2.5 text-right num font-semibold text-desk-amber">${row.pivot.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num text-desk-sky">${escapeHTML(row.fibZone)}</td>
-                    <td class="p-2.5 text-right num font-bold text-desk-emerald bg-desk-emerald/5">${escapeHTML(row.entryZone)}</td>
-                    <td class="p-2.5 text-right num text-desk-muted">${row.s1.toLocaleString('id-ID')} / ${row.s2.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num font-bold text-desk-rose bg-desk-rose/5">${row.cutLoss.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num text-desk-emerald">${row.tp1.toLocaleString('id-ID')} / ${row.tp2.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num font-semibold text-white">${escapeHTML(row.rr)}</td>
-                    <td class="p-2.5 text-center space-x-1">
-                        <button onclick='openChartDrawer(${JSON.stringify(row)})' class="px-2 py-1 rounded bg-desk-elevated hover:bg-desk-hover border border-desk-border text-white text-[10px] font-semibold cursor-pointer">Chart</button>
-                        <button onclick="sendToRiskCalc(${row.close}, ${row.cutLoss}, ${row.tp1})" class="px-2 py-1 rounded bg-desk-emerald text-black font-bold text-[10px] cursor-pointer">Size</button>
-                    </td>
-                `;
+                tr.innerHTML =
+                    '<td class="p-2.5">' +
+                        '<div class="flex items-center gap-1.5">' +
+                            '<span class="num font-bold text-white cursor-pointer hover:text-desk-emerald underline" onclick=\'openChartDrawer(' + rowJson + ')\'>' + escapeHTML(row.ticker) + '</span>' +
+                            '<span class="text-[10px] px-1.5 py-0.2 rounded bg-desk-elevated text-desk-muted font-medium">' + escapeHTML(row.strategy) + '</span>' +
+                        '</div>' +
+                        '<div class="text-[11px] text-desk-muted truncate max-w-[160px] mt-0.5">' + escapeHTML(row.name || row.sector) + '</div>' +
+                    '</td>' +
+                    '<td class="p-2.5">' + renderBrokerBadge(row.brokerStatus) + '</td>' +
+                    '<td class="p-2.5 text-right num font-bold text-desk-emerald">' + row.score + '</td>' +
+                    '<td class="p-2.5 text-right num">' +
+                        '<span class="text-white font-semibold">' + row.close.toLocaleString('id-ID') + '</span>' +
+                        '<span class="text-[11px] ' + chgClass + ' ml-1">' + chgSign + row.chgPct.toFixed(2) + '%</span>' +
+                    '</td>' +
+                    '<td class="p-2.5 text-right num font-semibold text-desk-amber">' + row.pivot.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num text-desk-sky">' + escapeHTML(row.fibZone) + '</td>' +
+                    '<td class="p-2.5 text-right num font-bold text-desk-emerald bg-desk-emerald/5">' + escapeHTML(row.entryZone) + '</td>' +
+                    '<td class="p-2.5 text-right num text-desk-muted">' + row.s1.toLocaleString('id-ID') + ' / ' + row.s2.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num font-bold text-desk-rose bg-desk-rose/5">' + row.cutLoss.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num text-desk-emerald">' + row.tp1.toLocaleString('id-ID') + ' / ' + row.tp2.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num font-semibold text-white">' + escapeHTML(row.rr) + '</td>' +
+                    '<td class="p-2.5 text-center space-x-1">' +
+                        '<button onclick=\'openChartDrawer(' + rowJson + ')\' class="px-2 py-1 rounded bg-desk-elevated hover:bg-desk-hover border border-desk-border text-white text-[10px] font-semibold cursor-pointer">Chart</button>' +
+                        '<button onclick="sendToRiskCalc(' + row.close + ', ' + row.cutLoss + ', ' + row.tp1 + ')" class="px-2 py-1 rounded bg-desk-emerald text-black font-bold text-[10px] cursor-pointer">Size</button>' +
+                    '</td>';
                 tbody.appendChild(tr);
             });
             populateGapSelector();
@@ -1517,31 +1468,35 @@
             const search = document.getElementById('global-ticker-search').value.toUpperCase();
             tbody.innerHTML = '';
 
-            const filtered = masterEmitenData.filter(item => {
+            const filtered = masterEmitenData.filter(function(item) {
                 const matchSec = secFilter === 'ALL' || item.sector === secFilter;
                 const matchCap = capFilter === 'ALL' || item.cap === capFilter;
                 const matchTier = tierFilter === 'ALL' || item.tier === tierFilter;
-                const matchSearch = !search || item.ticker.includes(search) || item.name.toUpperCase().includes(search);
+                const matchSearch = !search || item.ticker.indexOf(search) !== -1 || item.name.toUpperCase().indexOf(search) !== -1;
                 return matchSec && matchCap && matchTier && matchSearch;
             });
 
-            document.getElementById('emiten-count-badge').textContent = `${filtered.length} / ${masterEmitenData.length} Emiten`;
+            document.getElementById('emiten-count-badge').textContent = filtered.length + ' / ' + masterEmitenData.length + ' Emiten';
 
-            filtered.slice(0, 400).forEach(row => {
+            filtered.slice(0, 400).forEach(function(row) {
                 const tr = document.createElement('tr');
                 const boardBadge = row.board === 'NORMAL'
-                    ? `<span class="text-desk-muted text-[11px]">Normal</span>`
-                    : `<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">${escapeHTML(row.board)}</span>`;
+                    ? '<span class="text-desk-muted text-[11px]">Normal</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-desk-rose/15 text-desk-rose text-[10px] font-bold">' + escapeHTML(row.board) + '</span>';
+                const priceDisp = row.price > 0 ? Number(row.price).toLocaleString('id-ID') : '--';
+                const chgVal = Number(row.chg) || 0;
+                const chgDisp = row.price > 0 ? ((chgVal >= 0 ? '+' : '') + chgVal.toFixed(2) + '%') : '--';
+                const chgCls = chgVal >= 0 ? 'text-desk-emerald' : 'text-desk-rose';
 
-                tr.innerHTML = `
-                    <td class="p-2.5 num font-bold text-white">${escapeHTML(row.ticker)}</td>
-                    <td class="p-2.5 text-desk-text max-w-[260px] truncate">${escapeHTML(row.name)}</td>
-                    <td class="p-2.5 text-[11px]"><span class="text-white font-medium">${escapeHTML(row.sector)}</span> <span class="text-desk-muted">• ${escapeHTML(row.subSector || '')}</span></td>
-                    <td class="p-2.5 text-[11px] text-desk-sky">${escapeHTML(row.cap)}</td>
-                    <td class="p-2.5">${boardBadge}</td>
-                    <td class="p-2.5">${renderBrokerBadge(row.brokerSignal)}</td>
-                    <td class="p-2.5 text-center text-[11px] font-semibold text-desk-amber">${escapeHTML(row.tier)}</td>
-                `;
+                tr.innerHTML =
+                    '<td class="p-2.5 num font-bold text-white">' + escapeHTML(row.ticker) + '</td>' +
+                    '<td class="p-2.5 text-desk-text max-w-[240px] truncate">' + escapeHTML(row.name) + '</td>' +
+                    '<td class="p-2.5 text-right num font-semibold text-white">' + priceDisp + '</td>' +
+                    '<td class="p-2.5 text-right num font-semibold ' + chgCls + '">' + chgDisp + '</td>' +
+                    '<td class="p-2.5 text-[11px]"><span class="text-white font-medium">' + escapeHTML(row.sector) + '</span> <span class="text-desk-muted">• ' + escapeHTML(row.subSector || '') + '</span></td>' +
+                    '<td class="p-2.5">' + boardBadge + '</td>' +
+                    '<td class="p-2.5">' + renderBrokerBadge(row.brokerSignal) + '</td>' +
+                    '<td class="p-2.5 text-center text-[11px] font-semibold text-desk-amber">' + escapeHTML(row.tier) + '</td>';
                 tbody.appendChild(tr);
             });
         }
@@ -1550,19 +1505,18 @@
             const tbody = document.getElementById('admin-emiten-table-body');
             if (!tbody) return;
             tbody.innerHTML = '';
-            masterEmitenData.slice(0, 300).forEach(row => {
+            masterEmitenData.slice(0, 300).forEach(function(row) {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="p-2.5 num font-bold text-desk-emerald">${escapeHTML(row.ticker)}</td>
-                    <td class="p-2.5 text-white">${escapeHTML(row.name)}</td>
-                    <td class="p-2.5 text-desk-muted">${escapeHTML(row.sector)}</td>
-                    <td class="p-2.5 text-desk-sky">${escapeHTML(row.cap)}</td>
-                    <td class="p-2.5 text-white">${escapeHTML(row.board)}</td>
-                    <td class="p-2.5 text-desk-amber font-semibold">${escapeHTML(row.tier)}</td>
-                    <td class="p-2.5 text-center">
-                        <button onclick="deleteEmiten('${escapeHTML(row.ticker)}')" class="px-2 py-0.5 rounded bg-desk-rose/15 hover:bg-desk-rose text-desk-rose hover:text-black text-[10px] font-bold cursor-pointer">Hapus</button>
-                    </td>
-                `;
+                tr.innerHTML =
+                    '<td class="p-2.5 num font-bold text-desk-emerald">' + escapeHTML(row.ticker) + '</td>' +
+                    '<td class="p-2.5 text-white">' + escapeHTML(row.name) + '</td>' +
+                    '<td class="p-2.5 text-desk-muted">' + escapeHTML(row.sector) + '</td>' +
+                    '<td class="p-2.5 text-desk-sky">' + escapeHTML(row.cap) + '</td>' +
+                    '<td class="p-2.5 text-white">' + escapeHTML(row.board) + '</td>' +
+                    '<td class="p-2.5 text-desk-amber font-semibold">' + escapeHTML(row.tier) + '</td>' +
+                    '<td class="p-2.5 text-center">' +
+                        '<button onclick="deleteEmiten(\'' + escapeHTML(row.ticker) + '\')" class="px-2 py-0.5 rounded bg-desk-rose/15 hover:bg-desk-rose text-desk-rose hover:text-black text-[10px] font-bold cursor-pointer">Hapus</button>' +
+                    '</td>';
                 tbody.appendChild(tr);
             });
         }
@@ -1570,10 +1524,10 @@
         function populateGapSelector() {
             const sel = document.getElementById('gap-ticker-select');
             sel.innerHTML = '';
-            eodWatchlistData.forEach(item => {
+            eodWatchlistData.forEach(function(item) {
                 const opt = document.createElement('option');
                 opt.value = item.ticker;
-                opt.textContent = `${item.ticker} (Close: ${item.close} | Pivot: ${item.pivot})`;
+                opt.textContent = item.ticker + ' (Close: ' + item.close + ' | Pivot: ' + item.pivot + ')';
                 sel.appendChild(opt);
             });
         }
@@ -1582,7 +1536,7 @@
             const ticker = document.getElementById('gap-ticker-select').value;
             const iep = parseFloat(document.getElementById('gap-iep-input').value) || 0;
             const badge = document.getElementById('gap-verdict-badge');
-            const stock = eodWatchlistData.find(x => x.ticker === ticker);
+            const stock = eodWatchlistData.find(function(x) { return x.ticker === ticker; });
 
             if (!stock || iep <= 0) {
                 badge.className = 'px-3 py-1 rounded-md bg-desk-bg border border-desk-border text-desk-muted text-xs font-semibold';
@@ -1593,27 +1547,27 @@
             const gapPct = ((iep - stock.close) / stock.close) * 100;
             if (iep <= stock.cutLoss) {
                 badge.className = 'px-3 py-1 rounded-md bg-desk-rose/15 border border-desk-rose/40 text-desk-rose text-xs font-bold';
-                badge.textContent = `BATAL: Gap Down di bawah Cut Loss (${gapPct.toFixed(2)}%)`;
+                badge.textContent = 'BATAL: Gap Down di bawah Cut Loss (' + gapPct.toFixed(2) + '%)';
             } else if (gapPct > 3.0) {
                 badge.className = 'px-3 py-1 rounded-md bg-desk-rose/15 border border-desk-rose/40 text-desk-rose text-xs font-bold';
-                badge.textContent = `HINDARI FOMO: Gap Up terlalu tinggi (+${gapPct.toFixed(2)}%)`;
+                badge.textContent = 'HINDARI FOMO: Gap Up terlalu tinggi (+' + gapPct.toFixed(2) + '%)';
             } else if (gapPct > 1.2) {
                 badge.className = 'px-3 py-1 rounded-md bg-desk-amber/15 border border-desk-amber/40 text-desk-amber text-xs font-bold';
-                badge.textContent = `TUNGGU PULLBACK ke area Pivot ${stock.pivot} (+${gapPct.toFixed(2)}%)`;
+                badge.textContent = 'TUNGGU PULLBACK ke area Pivot ' + stock.pivot + ' (+' + gapPct.toFixed(2) + '%)';
             } else {
                 badge.className = 'px-3 py-1 rounded-md bg-desk-emerald/15 border border-desk-emerald/40 text-desk-emerald text-xs font-bold';
-                badge.textContent = `VALID ENTRY: Harga pembukaan ideal (${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(2)}%)`;
+                badge.textContent = 'VALID ENTRY: Harga pembukaan ideal (' + (gapPct >= 0 ? '+' : '') + gapPct.toFixed(2) + '%)';
             }
         }
 
         function openChartDrawer(row) {
             const drawer = document.getElementById('chart-drawer');
-            document.getElementById('drawer-title').textContent = `IDX:${row.ticker} — ${row.name || ''}`;
-            document.getElementById('drawer-levels').textContent = `Pivot: ${row.pivot} | Fib: ${row.fibZone} | Entry: ${row.entryZone} | SL: ${row.cutLoss} | TP1: ${row.tp1}`;
+            document.getElementById('drawer-title').textContent = 'IDX:' + row.ticker + ' — ' + (row.name || '');
+            document.getElementById('drawer-levels').textContent = 'Pivot: ' + row.pivot + ' | Fib: ' + row.fibZone + ' | Entry: ' + row.entryZone + ' | SL: ' + row.cutLoss + ' | TP1: ' + row.tp1;
             const container = document.getElementById('tv-chart-container');
             container.innerHTML = '';
             const iframe = document.createElement('iframe');
-            iframe.src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=IDX%3A${encodeURIComponent(row.ticker)}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=090B0E&theme=dark&style=1&timezone=Asia%2FJakarta`;
+            iframe.src = 'https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=IDX%3A' + encodeURIComponent(row.ticker) + '&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=090B0E&theme=dark&style=1&timezone=Asia%2FJakarta';
             iframe.className = 'w-full h-full border-0';
             container.appendChild(iframe);
             drawer.classList.remove('hidden');
@@ -1625,26 +1579,26 @@
             document.getElementById('chart-drawer').classList.remove('flex');
         }
 
-        function renderNewsWire(regionFilter = 'ALL') {
+        function renderNewsWire(regionFilter) {
+            const activeRegion = regionFilter || 'ALL';
             const container = document.getElementById('news-wire-list');
             container.innerHTML = '';
-            newsFeedData.filter(n => regionFilter === 'ALL' || n.region === regionFilter).forEach(item => {
+            newsFeedData.filter(function(n) { return activeRegion === 'ALL' || n.region === activeRegion; }).forEach(function(item) {
                 const div = document.createElement('div');
                 div.className = 'p-3 hover:bg-desk-hover flex items-center justify-between gap-3';
-                div.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <span class="px-2 py-0.5 rounded bg-desk-elevated text-desk-sky text-[10px] font-bold">${escapeHTML(item.region)}</span>
-                        <span class="num text-desk-muted text-[11px]">${escapeHTML(item.time)}</span>
-                        <span class="text-white text-xs font-medium">${escapeHTML(item.title)}</span>
-                    </div>
-                    <span class="text-[11px] text-desk-muted shrink-0">${escapeHTML(item.source)}</span>
-                `;
+                div.innerHTML =
+                    '<div class="flex items-center gap-2.5">' +
+                        '<span class="px-2 py-0.5 rounded bg-desk-elevated text-desk-sky text-[10px] font-bold">' + escapeHTML(item.region) + '</span>' +
+                        '<span class="num text-desk-muted text-[11px]">' + escapeHTML(item.time) + '</span>' +
+                        '<span class="text-white text-xs font-medium">' + escapeHTML(item.title) + '</span>' +
+                    '</div>' +
+                    '<span class="text-[11px] text-desk-muted shrink-0">' + escapeHTML(item.source) + '</span>';
                 container.appendChild(div);
             });
         }
 
         function filterNews(region, btnEl) {
-            document.querySelectorAll('.news-reg-btn').forEach(b => {
+            document.querySelectorAll('.news-reg-btn').forEach(function(b) {
                 b.className = 'news-reg-btn px-2.5 py-1 rounded bg-desk-bg border border-desk-border text-desk-muted hover:text-white text-[11px] cursor-pointer';
             });
             if (btnEl) btnEl.className = 'news-reg-btn px-2.5 py-1 rounded bg-desk-emerald text-black font-bold text-[11px] cursor-pointer';
@@ -1657,35 +1611,40 @@
             tbody.innerHTML = '';
             const sectorTotals = {};
 
-            activePortfolioData.forEach(pos => {
+            if (activePortfolioData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="p-4 text-center text-desk-muted">Belum ada posisi aktif yang dicatat.</td></tr>';
+                document.getElementById('sector-warning-banner').classList.add('hidden');
+                return;
+            }
+
+            activePortfolioData.forEach(function(pos) {
                 const val = pos.lot * 100 * pos.lastPrice;
                 const pnl = (pos.lastPrice - pos.avgBuy) * 100 * pos.lot;
                 const eqPct = (val / equity) * 100;
                 sectorTotals[pos.sector] = (sectorTotals[pos.sector] || 0) + eqPct;
 
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="p-3 num font-bold text-white">${escapeHTML(pos.ticker)}</td>
-                    <td class="p-3 text-desk-sky font-medium">${escapeHTML(pos.sector)}</td>
-                    <td class="p-3 text-right num text-white">${pos.lot}</td>
-                    <td class="p-3 text-right num text-desk-muted">${pos.avgBuy.toLocaleString('id-ID')}</td>
-                    <td class="p-3 text-right num text-white font-semibold">${pos.lastPrice.toLocaleString('id-ID')}</td>
-                    <td class="p-3 text-right num text-desk-rose">${pos.sl.toLocaleString('id-ID')}</td>
-                    <td class="p-3 text-right num text-white">Rp ${val.toLocaleString('id-ID')}</td>
-                    <td class="p-3 text-right num font-bold text-desk-amber">${eqPct.toFixed(1)}%</td>
-                    <td class="p-3 text-right num font-bold ${pnl >= 0 ? 'text-desk-emerald' : 'text-desk-rose'}">${pnl >= 0 ? '+' : ''}Rp ${pnl.toLocaleString('id-ID')}</td>
-                `;
+                tr.innerHTML =
+                    '<td class="p-3 num font-bold text-white">' + escapeHTML(pos.ticker) + '</td>' +
+                    '<td class="p-3 text-desk-sky font-medium">' + escapeHTML(pos.sector) + '</td>' +
+                    '<td class="p-3 text-right num text-white">' + pos.lot + '</td>' +
+                    '<td class="p-3 text-right num text-desk-muted">' + pos.avgBuy.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-3 text-right num text-white font-semibold">' + pos.lastPrice.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-3 text-right num text-desk-rose">' + pos.sl.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-3 text-right num text-white">Rp ' + val.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-3 text-right num font-bold text-desk-amber">' + eqPct.toFixed(1) + '%</td>' +
+                    '<td class="p-3 text-right num font-bold ' + (pnl >= 0 ? 'text-desk-emerald' : 'text-desk-rose') + '">' + (pnl >= 0 ? '+' : '') + 'Rp ' + pnl.toLocaleString('id-ID') + '</td>';
                 tbody.appendChild(tr);
             });
 
             let maxSec = '', maxPct = 0;
-            for (const [sec, pct] of Object.entries(sectorTotals)) {
-                if (pct > maxPct) { maxPct = pct; maxSec = sec; }
-            }
+            Object.keys(sectorTotals).forEach(function(sec) {
+                if (sectorTotals[sec] > maxPct) { maxPct = sectorTotals[sec]; maxSec = sec; }
+            });
             const banner = document.getElementById('sector-warning-banner');
             if (maxPct > 30) {
                 banner.classList.remove('hidden');
-                document.getElementById('sector-warning-text').textContent = `Peringatan Konsentrasi Sektor: Alokasi pada sektor ${maxSec} mencapai ${maxPct.toFixed(1)}% dari total ekuitas (batas aman: 30%).`;
+                document.getElementById('sector-warning-text').textContent = 'Peringatan Konsentrasi Sektor: Alokasi pada sektor ' + maxSec + ' mencapai ' + maxPct.toFixed(1) + '% dari total ekuitas (batas aman: 30%).';
             } else {
                 banner.classList.add('hidden');
             }
@@ -1704,7 +1663,7 @@
             const board = document.getElementById('ara-board-type').value;
             if (prevClose <= 0) return;
 
-            document.getElementById('ara-tick-size').textContent = `Rp ${getBEITickSize(prevClose)}`;
+            document.getElementById('ara-tick-size').textContent = 'Rp ' + getBEITickSize(prevClose);
             let araPct = 0.25, arbPct = 0.25;
             if (board === 'FCA') {
                 araPct = 0.10; arbPct = 0.10;
@@ -1713,15 +1672,15 @@
                 if (prevClose >= 50 && prevClose <= 200) { araPct = 0.35; arbPct = 0.25; }
                 else if (prevClose > 200 && prevClose <= 5000) { araPct = 0.25; arbPct = 0.25; }
                 else { araPct = 0.20; arbPct = 0.20; }
-                document.getElementById('ara-pct-label').textContent = `+${(araPct*100).toFixed(0)}% / -${(arbPct*100).toFixed(0)}%`;
+                document.getElementById('ara-pct-label').textContent = '+' + (araPct * 100).toFixed(0) + '% / -' + (arbPct * 100).toFixed(0) + '%';
             }
             const rawAra = prevClose * (1 + araPct);
             const rawArb = prevClose * (1 - arbPct);
             const finalAra = Math.floor(rawAra / getBEITickSize(rawAra)) * getBEITickSize(rawAra);
             const finalArb = Math.ceil(rawArb / getBEITickSize(rawArb)) * getBEITickSize(rawArb);
 
-            document.getElementById('ara-upper-price').textContent = `Rp ${finalAra.toLocaleString('id-ID')}`;
-            document.getElementById('ara-lower-price').textContent = `Rp ${Math.max(50, finalArb).toLocaleString('id-ID')}`;
+            document.getElementById('ara-upper-price').textContent = 'Rp ' + finalAra.toLocaleString('id-ID');
+            document.getElementById('ara-lower-price').textContent = 'Rp ' + Math.max(50, finalArb).toLocaleString('id-ID');
         }
 
         function calculatePositionSizing() {
@@ -1743,12 +1702,12 @@
             const estProfit = tp > entry ? (tp - entry) * 100 * maxLot : 0;
             const rr = tp > entry ? ((tp - entry) / (entry - sl)).toFixed(2) : '0.00';
 
-            document.getElementById('res-max-lot').textContent = `${maxLot.toLocaleString('id-ID')} Lot`;
-            document.getElementById('res-buy-val').textContent = `Rp ${buyVal.toLocaleString('id-ID')}`;
-            document.getElementById('res-risk-idr').textContent = `Rp ${Math.round(maxLot * riskPerLot).toLocaleString('id-ID')}`;
-            document.getElementById('res-sl-pct').textContent = `-${slPct.toFixed(2)}%`;
-            document.getElementById('res-tp-idr').textContent = `+Rp ${Math.round(estProfit).toLocaleString('id-ID')}`;
-            document.getElementById('res-rr-ratio').textContent = `1 : ${rr}`;
+            document.getElementById('res-max-lot').textContent = maxLot.toLocaleString('id-ID') + ' Lot';
+            document.getElementById('res-buy-val').textContent = 'Rp ' + buyVal.toLocaleString('id-ID');
+            document.getElementById('res-risk-idr').textContent = 'Rp ' + Math.round(maxLot * riskPerLot).toLocaleString('id-ID');
+            document.getElementById('res-sl-pct').textContent = '-' + slPct.toFixed(2) + '%';
+            document.getElementById('res-tp-idr').textContent = '+Rp ' + Math.round(estProfit).toLocaleString('id-ID');
+            document.getElementById('res-rr-ratio').textContent = '1 : ' + rr;
         }
 
         function sendToRiskCalc(entry, sl, tp) {
@@ -1763,7 +1722,7 @@
         function renderJournalTable() {
             const tbody = document.getElementById('journal-table-body');
             tbody.innerHTML = '';
-            journalData.forEach(tr => {
+            journalData.forEach(function(tr) {
                 const buyVal = tr.lot * 100 * tr.buy;
                 const sellVal = tr.lot * 100 * tr.sell;
                 const grossPnl = sellVal - buyVal;
@@ -1773,17 +1732,16 @@
                 const pnlClass = netPnl >= 0 ? 'text-desk-emerald' : 'text-desk-rose';
 
                 const rowEl = document.createElement('tr');
-                rowEl.innerHTML = `
-                    <td class="p-2.5 num text-desk-muted">${escapeHTML(tr.date)}</td>
-                    <td class="p-2.5 num font-bold text-white">${escapeHTML(tr.ticker)}</td>
-                    <td class="p-2.5 text-right num text-white">${tr.lot}</td>
-                    <td class="p-2.5 text-right num text-desk-muted">${tr.buy.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num text-white">${tr.sell.toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num ${pnlClass}">${grossPnl >= 0 ? '+' : ''}${Math.round(grossPnl).toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num font-bold ${pnlClass}">${netPnl >= 0 ? '+' : ''}${Math.round(netPnl).toLocaleString('id-ID')}</td>
-                    <td class="p-2.5 text-right num ${pnlClass}">${retPct >= 0 ? '+' : ''}${retPct.toFixed(2)}%</td>
-                    <td class="p-2.5 text-desk-amber text-[11px] font-medium">${escapeHTML(tr.tag)}</td>
-                `;
+                rowEl.innerHTML =
+                    '<td class="p-2.5 num text-desk-muted">' + escapeHTML(tr.date) + '</td>' +
+                    '<td class="p-2.5 num font-bold text-white">' + escapeHTML(tr.ticker) + '</td>' +
+                    '<td class="p-2.5 text-right num text-white">' + tr.lot + '</td>' +
+                    '<td class="p-2.5 text-right num text-desk-muted">' + tr.buy.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num text-white">' + tr.sell.toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num ' + pnlClass + '">' + (grossPnl >= 0 ? '+' : '') + Math.round(grossPnl).toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num font-bold ' + pnlClass + '">' + (netPnl >= 0 ? '+' : '') + Math.round(netPnl).toLocaleString('id-ID') + '</td>' +
+                    '<td class="p-2.5 text-right num ' + pnlClass + '">' + (retPct >= 0 ? '+' : '') + retPct.toFixed(2) + '%</td>' +
+                    '<td class="p-2.5 text-desk-amber text-[11px] font-medium">' + escapeHTML(tr.tag) + '</td>';
                 tbody.appendChild(rowEl);
             });
         }
@@ -1801,7 +1759,7 @@
             journalData.unshift(entry);
             renderJournalTable();
             e.target.reset();
-            showToast(`Transaksi ${entry.ticker} dicatat ke jurnal.`);
+            showToast('Transaksi ' + entry.ticker + ' dicatat ke jurnal.');
             callSecureBackend('ADD_JOURNAL_TRADE', entry);
         }
 
@@ -1842,7 +1800,7 @@
             }
         }
 
-        async function callSecureBackend(action, payload = {}) {
+        async function callSecureBackend(action, payload) {
             const gasUrl = sessionStorage.getItem('IDX_GAS_URL');
             const token = sessionStorage.getItem('IDX_TERM_TOKEN');
             if (!gasUrl || !token) return null;
@@ -1851,7 +1809,7 @@
                 const response = await fetch(gasUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ authToken: token, action: action, payload: payload })
+                    body: JSON.stringify({ authToken: token, action: action, payload: payload || {} })
                 });
                 const result = await response.json();
                 if (result.status === 'error') { showToast('API Error: ' + result.message); return null; }
@@ -1863,27 +1821,44 @@
         }
 
         async function syncBackendData() {
-            showToast('Menyinkronkan data dari Google Sheets...');
+            showToast('Menarik harga pasar terbaru dari Google Sheets...');
             const data = await callSecureBackend('GET_ALL_TERMINAL_DATA');
             if (data) {
-                if (data.eodWatchlist && data.eodWatchlist.length) eodWatchlistData = data.eodWatchlist;
+                if (data.eodWatchlist) eodWatchlistData = data.eodWatchlist;
                 if (data.masterEmiten && data.masterEmiten.length) masterEmitenData = data.masterEmiten;
+                if (data.marketIndices) updateLiveIndicesBar(data.marketIndices);
                 if (data.brokerPillars) { BROKER_PILLARS = data.brokerPillars; syncBrokerPillarDisplays(); }
                 if (data.adminParams) adminAlgoParams = data.adminParams;
                 if (data.newsFeed && data.newsFeed.length) newsFeedData = data.newsFeed;
                 renderAll();
-                showToast('Sinkronisasi selesai.');
+                showToast('Data harga pasar terbaru berhasil disinkronkan.');
             }
+        }
+
+        function updateLiveIndicesBar(indices) {
+            const applyIdx = function(idPrefix, item, isCurrency) {
+                if (!item || !item.price) return;
+                document.getElementById(idPrefix + '-price').textContent = isCurrency
+                    ? Number(item.price).toLocaleString('id-ID')
+                    : Number(item.price).toLocaleString('en-US', { maximumFractionDigits: 2 });
+                const chgEl = document.getElementById(idPrefix + '-chg');
+                chgEl.textContent = (item.chgPct >= 0 ? '+' : '') + item.chgPct.toFixed(2) + '%';
+                chgEl.className = 'num font-semibold ' + (item.chgPct >= 0 ? 'text-desk-emerald' : 'text-desk-rose');
+            };
+            applyIdx('idx-ihsg', indices.IHSG, false);
+            applyIdx('idx-usdidr', indices.USDIDR, true);
+            applyIdx('idx-gold', indices.GOLD, false);
+            applyIdx('idx-oil', indices.OIL, false);
         }
 
         function triggerManualEodScan() {
             const batchIndex = parseInt(document.getElementById('eod-batch-select').value, 10) || 0;
-            showToast(`Menjalankan pemindaian EOD (Batch ${batchIndex})...`);
-            callSecureBackend('RUN_EOD_SCREENER', { batchIndex }).then(res => {
+            showToast('Menjalankan pemindaian EOD (Batch ' + batchIndex + ')...');
+            callSecureBackend('RUN_EOD_SCREENER', { batchIndex: batchIndex }).then(function(res) {
                 if (res && res.length) {
                     eodWatchlistData = res;
                     renderEodTable();
-                    showToast(`Pemindaian Batch ${batchIndex} selesai.`);
+                    showToast('Pemindaian Batch ' + batchIndex + ' selesai.');
                 }
             });
         }
@@ -1892,7 +1867,7 @@
             const box = document.getElementById('toast-box');
             document.getElementById('toast-msg').textContent = msg;
             box.classList.remove('hidden');
-            setTimeout(() => box.classList.add('hidden'), 3000);
+            setTimeout(function() { box.classList.add('hidden'); }, 3000);
         }
 
         function escapeHTML(str) {
@@ -1910,7 +1885,7 @@
             document.getElementById('wib-clock').textContent = now.toLocaleTimeString('id-ID', options) + ' WIB';
         }
 
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', function(e) {
             if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
                 e.preventDefault();
                 document.getElementById('global-ticker-search').focus();
@@ -1941,6 +1916,9 @@
             renderAll();
             updateWibClock();
             setInterval(updateWibClock, 1000);
+            if (sessionStorage.getItem('IDX_GAS_URL') && sessionStorage.getItem('IDX_TERM_TOKEN')) {
+                syncBackendData();
+            }
         };
     </script>
 </body>
