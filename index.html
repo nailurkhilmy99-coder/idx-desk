@@ -116,7 +116,7 @@
             <div class="flex items-center gap-2 pr-4 border-r border-desk-border shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-desk-emerald" id="sys-status-dot"></span>
                 <span class="font-extrabold tracking-tight text-white text-sm">IDX<span class="text-desk-emerald">Desk</span></span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-desk-elevated text-desk-muted">v4.5</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-desk-elevated text-desk-muted">v4.7</span>
             </div>
 
             <div class="flex items-center gap-5 text-xs shrink-0">
@@ -325,6 +325,7 @@
                                 <option value="HEALTHCARE">Healthcare</option>
                                 <option value="PROPERTY">Property</option>
                                 <option value="TECH">Technology</option>
+                                <option value="IDX_LISTED">IDX Listed (Bulk)</option>
                             </select>
                             <select id="filter-cap" onchange="renderEmitenTable()" class="bg-desk-bg border border-desk-border rounded-md text-desk-text text-xs px-2.5 py-1 outline-none">
                                 <option value="ALL">Semua Kapitalisasi</option>
@@ -870,11 +871,11 @@
 
                     <div class="lg:col-span-2 bg-desk-surface border border-desk-border rounded-lg p-3.5 space-y-2.5 flex flex-col justify-between">
                         <div>
-                            <div class="border-b border-desk-border pb-1.5 flex justify-between items-center">
-                                <span class="font-bold text-white">Bulk CSV / Paste Importer (940+ Emiten BEI)</span>
-                                <span class="text-[11px] text-desk-muted">Format: KODE, NAMA PERUSAHAAN, SEKTOR</span>
+                            <div class="border-b border-desk-border pb-1.5 flex flex-wrap justify-between items-center gap-1">
+                                <span class="font-bold text-white">Bulk Importer (Copy-Paste Langsung dari Excel BEI / CSV)</span>
+                                <span class="text-[11px] text-desk-emerald font-medium">Mendukung format asli Daftar Saham BEI (No | Kode | Nama | Papan)</span>
                             </div>
-                            <textarea id="bulk-emiten-textarea" rows="8" placeholder="Tempel daftar ratusan/940+ emiten dari CSV BEI di sini...&#10;Contoh:&#10;AALI, Astra Agro Lestari Tbk., CONSUMER&#10;ABMM, ABM Investama Tbk., ENERGY&#10;ACES, Aspirasi Hidup Indonesia Tbk., CONSUMER" class="num w-full mt-2 bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md p-2.5 text-white text-xs outline-none"></textarea>
+                            <textarea id="bulk-emiten-textarea" rows="8" placeholder="Buka file Excel 'Daftar Saham - 20261209.xlsx' dari website BEI, blok semua baris (Ctrl+A / drag), lalu Copy & Paste langsung ke sini...&#10;&#10;Contoh format Excel BEI yang otomatis dikenali:&#10;1	AALI	Astra Agro Lestari Tbk.	09 Des 1997	1.924.688.333	Utama&#10;2	ABBA	Mahaka Media Tbk.	03 Apr 2002	3.935.892.857	Pemantauan Khusus" class="num w-full mt-2 bg-desk-bg border border-desk-border focus:border-desk-emerald rounded-md p-2.5 text-white text-xs outline-none"></textarea>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-desk-border">
                             <div class="flex items-center gap-2">
@@ -1245,7 +1246,7 @@
         }
 
         // =========================================================================
-        // 3. MASTER EMITEN CRUD & BULK 940+
+        // 3. MASTER EMITEN CRUD & SMART EXCEL BEI BULK PARSER
         // =========================================================================
         function saveEmitenToMaster(e) {
             e.preventDefault();
@@ -1283,36 +1284,80 @@
 
             const lines = rawText.split(/\r?\n/).filter(Boolean);
             const parsedRecords = [];
+            const validSectors = ['FINANCIALS', 'ENERGY', 'BASIC_MAT', 'INFRA', 'CONSUMER', 'INDUSTRIALS', 'HEALTHCARE', 'PROPERTY', 'TECH'];
 
             lines.forEach(line => {
-                const parts = line.split(/[,;\t]+/).map(s => s.trim());
-                const ticker = (parts[0] || '').toUpperCase().replace(/[^A-Z]/g, '');
-                if (ticker.length === 4) {
+                // Mendukung Copy-Paste langsung dari Excel BEI (Tab-separated) maupun CSV (Koma / Titik Koma)
+                const cols = line.includes('\t')
+                    ? line.split('\t').map(s => s.trim())
+                    : line.split(/[,;]+/).map(s => s.trim());
+
+                let ticker = '';
+                let name = '';
+                let sector = 'IDX_LISTED';
+                let board = 'NORMAL';
+                let cap = 'SMALL_CAP';
+
+                // Deteksi otomatis apakah kolom 0 adalah nomor urut (1, 2, 3...) dari Excel BEI atau langsung kode emiten
+                if (/^\d+$/.test(cols[0]) && cols[1] && /^[A-Z]{4}$/i.test(cols[1].replace(/[^A-Za-z]/g, ''))) {
+                    ticker = cols[1].toUpperCase().replace(/[^A-Z]/g, '');
+                    name = cols[2] || `${ticker} Tbk.`;
+
+                    // Deteksi Papan Pencatatan pada kolom terakhir (Utama / Pengembangan / Akselerasi / Pemantauan Khusus)
+                    const fullRowText = cols.join(' ').toUpperCase();
+                    if (fullRowText.includes('PEMANTAUAN KHUSUS') || fullRowText.includes('FCA')) {
+                        board = 'FCA';
+                    } else if (fullRowText.includes('UTAMA')) {
+                        cap = 'MID_CAP';
+                    }
+                } else if (cols[0] && /^[A-Z]{4}$/i.test(cols[0].replace(/[^A-Za-z]/g, ''))) {
+                    // Format standar: KODE, NAMA PERUSAHAAN, SEKTOR
+                    ticker = cols[0].toUpperCase().replace(/[^A-Z]/g, '');
+                    name = cols[1] || `${ticker} Tbk.`;
+                    if (cols[2]) {
+                        const rawSec = cols[2].toUpperCase();
+                        if (validSectors.includes(rawSec)) sector = rawSec;
+                        else if (rawSec.includes('PEMANTAUAN') || rawSec.includes('FCA')) board = 'FCA';
+                    }
+                }
+
+                if (ticker.length === 4 && ticker !== 'KODE') {
                     parsedRecords.push({
                         ticker: ticker,
-                        name: parts[1] || `${ticker} Tbk.`,
-                        sector: (parts[2] || 'OTHER').toUpperCase(),
-                        subSector: parts[3] || 'General',
-                        cap: 'SMALL_CAP',
-                        board: 'NORMAL',
+                        name: name,
+                        sector: sector,
+                        subSector: 'BEI Listed',
+                        cap: cap,
+                        board: board,
                         tier: defaultTier,
                         brokerSignal: 'NEUTRAL'
                     });
                 }
             });
 
-            if (parsedRecords.length === 0) { showToast('Tidak ada kode emiten 4 huruf yang valid.'); return; }
+            if (parsedRecords.length === 0) {
+                showToast('Tidak ada kode emiten 4 huruf yang terdeteksi. Pastikan baris saham sudah tersalin.');
+                return;
+            }
 
+            let addedLocal = 0;
             parsedRecords.forEach(rec => {
-                if (!masterEmitenData.some(x => x.ticker === rec.ticker)) masterEmitenData.push(rec);
+                const existIdx = masterEmitenData.findIndex(x => x.ticker === rec.ticker);
+                if (existIdx === -1) {
+                    masterEmitenData.push(rec);
+                    addedLocal++;
+                } else {
+                    masterEmitenData[existIdx].name = rec.name;
+                    masterEmitenData[existIdx].board = rec.board;
+                }
             });
 
             renderEmitenTable();
             renderAdminEmitenTable();
             document.getElementById('bulk-emiten-textarea').value = '';
-            showToast(`Mengimpor ${parsedRecords.length} emiten ke database...`);
+            showToast(`Memproses ${parsedRecords.length} emiten ke Google Sheets...`);
             await callSecureBackend('BULK_IMPORT_EMITEN', { records: parsedRecords });
-            showToast(`Berhasil mengimpor ${parsedRecords.length} emiten.`);
+            showToast(`Selesai! ${parsedRecords.length} emiten dari daftar BEI berhasil disinkronkan.`);
         }
 
         function deleteEmiten(ticker) {
@@ -1482,7 +1527,7 @@
 
             document.getElementById('emiten-count-badge').textContent = `${filtered.length} / ${masterEmitenData.length} Emiten`;
 
-            filtered.slice(0, 300).forEach(row => {
+            filtered.slice(0, 400).forEach(row => {
                 const tr = document.createElement('tr');
                 const boardBadge = row.board === 'NORMAL'
                     ? `<span class="text-desk-muted text-[11px]">Normal</span>`
@@ -1505,7 +1550,7 @@
             const tbody = document.getElementById('admin-emiten-table-body');
             if (!tbody) return;
             tbody.innerHTML = '';
-            masterEmitenData.slice(0, 200).forEach(row => {
+            masterEmitenData.slice(0, 300).forEach(row => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td class="p-2.5 num font-bold text-desk-emerald">${escapeHTML(row.ticker)}</td>
