@@ -1075,7 +1075,10 @@
         let eodWatchlistData = [];
 
         let newsFeedData = [
-            { time: 'TODAY', region: 'INDO', title: 'Menunggu sinkronisasi RSS berita pasar modal Indonesia (Kontan & CNBC)...', source: 'System Feed' }
+            { time: 'LIVE', region: 'INDO', title: 'Klik tombol Sync DB untuk menarik berita pasar Indonesia (Kontan & CNBC Indonesia)...', source: 'IDX Wire', link: '' },
+            { time: 'LIVE', region: 'ASIA', title: 'Menunggu sinkronisasi berita bursa Asia (CNBC Asia, Nikkei Asia, SCMP)...', source: 'Asia Wire', link: '' },
+            { time: 'LIVE', region: 'EROPA', title: 'Menunggu sinkronisasi berita bursa Eropa & ECB (CNBC Europe, Investing EU)...', source: 'Europe Wire', link: '' },
+            { time: 'LIVE', region: 'US', title: 'Menunggu sinkronisasi berita Wall Street & The Fed (CNBC US, MarketWatch)...', source: 'US Wire', link: '' }
         ];
 
         let activePortfolioData = [];
@@ -1586,11 +1589,21 @@
             newsFeedData.filter(function(n) { return activeRegion === 'ALL' || n.region === activeRegion; }).forEach(function(item) {
                 const div = document.createElement('div');
                 div.className = 'p-3 hover:bg-desk-hover flex items-center justify-between gap-3';
+                let regBadgeClass = 'bg-desk-elevated text-desk-sky';
+                if (item.region === 'INDO') regBadgeClass = 'bg-desk-emerald/15 text-desk-emerald';
+                else if (item.region === 'ASIA') regBadgeClass = 'bg-desk-amber/15 text-desk-amber';
+                else if (item.region === 'EROPA') regBadgeClass = 'bg-purple-500/15 text-purple-400';
+                else if (item.region === 'US') regBadgeClass = 'bg-desk-sky/15 text-desk-sky';
+
+                const titleHtml = item.link
+                    ? '<a href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener noreferrer" class="text-white hover:text-desk-emerald text-xs font-medium hover:underline">' + escapeHTML(item.title) + '</a>'
+                    : '<span class="text-white text-xs font-medium">' + escapeHTML(item.title) + '</span>';
+
                 div.innerHTML =
                     '<div class="flex items-center gap-2.5">' +
-                        '<span class="px-2 py-0.5 rounded bg-desk-elevated text-desk-sky text-[10px] font-bold">' + escapeHTML(item.region) + '</span>' +
-                        '<span class="num text-desk-muted text-[11px]">' + escapeHTML(item.time) + '</span>' +
-                        '<span class="text-white text-xs font-medium">' + escapeHTML(item.title) + '</span>' +
+                        '<span class="px-2 py-0.5 rounded ' + regBadgeClass + ' text-[10px] font-bold shrink-0">' + escapeHTML(item.region) + '</span>' +
+                        '<span class="num text-desk-muted text-[11px] shrink-0">' + escapeHTML(item.time) + '</span>' +
+                        titleHtml +
                     '</div>' +
                     '<span class="text-[11px] text-desk-muted shrink-0">' + escapeHTML(item.source) + '</span>';
                 container.appendChild(div);
